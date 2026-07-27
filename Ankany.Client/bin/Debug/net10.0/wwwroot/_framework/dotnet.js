@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "Ankany.Client",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-6NOO2je1We1MRGZwsasAydqiozxvwfOAagkCLtTYDcM=",
+    "hash": "sha256-eorMwO5/lDB2EXJaabpB5Px+4Sj3VJeqFJ62vMHxy9w=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.rjbmzc4jpg.js"
@@ -89,6 +89,18 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
         "cache": "force-cache"
       },
       {
+        "virtualPath": "Microsoft.AspNetCore.Cryptography.Internal.wasm",
+        "name": "Microsoft.AspNetCore.Cryptography.Internal.zto70wvdo5.wasm",
+        "hash": "sha256-idb9NPrb+a6ndSKM948R745OGoyBjm8ZxPu0xJ70Isw=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Microsoft.AspNetCore.Cryptography.KeyDerivation.wasm",
+        "name": "Microsoft.AspNetCore.Cryptography.KeyDerivation.7y6ee4l94e.wasm",
+        "hash": "sha256-UfdrQj0+dC21w+a5hFh9JeyxfYp0Qe4cqsZ8IFwu1NY=",
+        "cache": "force-cache"
+      },
+      {
         "virtualPath": "Microsoft.AspNetCore.Metadata.wasm",
         "name": "Microsoft.AspNetCore.Metadata.uasewu79ej.wasm",
         "hash": "sha256-OnEeza99IHebTyHOi+PXeSyeYk69Z7W9SwASEAZzqOE=",
@@ -98,6 +110,12 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
         "virtualPath": "Microsoft.DotNet.HotReload.WebAssembly.Browser.wasm",
         "name": "Microsoft.DotNet.HotReload.WebAssembly.Browser.s11wtwmvgg.wasm",
         "hash": "sha256-UKrH1UwXuIdedSqbgCSHLnj6e46Yw1M/+0KUKnM9TaM=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Microsoft.Extensions.Caching.Abstractions.wasm",
+        "name": "Microsoft.Extensions.Caching.Abstractions.rodleokzg5.wasm",
+        "hash": "sha256-i2bpNxq1aNUDo7ONhwDTibOVZCU/0FBWrMWxXCaCGf4=",
         "cache": "force-cache"
       },
       {
@@ -170,6 +188,18 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
         "virtualPath": "Microsoft.Extensions.FileSystemGlobbing.wasm",
         "name": "Microsoft.Extensions.FileSystemGlobbing.vgq9os7fl4.wasm",
         "hash": "sha256-PyY8Hx8AWxBPnqmoNs4BJCl2brj4vIbH+MW9JGronKQ=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Microsoft.Extensions.Identity.Core.wasm",
+        "name": "Microsoft.Extensions.Identity.Core.awwm0wn38c.wasm",
+        "hash": "sha256-CgByxs4d6V8fDOeAFmVELVetgYfVzP4nTQMGoIrwTNs=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Microsoft.Extensions.Identity.Stores.wasm",
+        "name": "Microsoft.Extensions.Identity.Stores.2u5k49vo4v.wasm",
+        "hash": "sha256-ipLNhYeeriBmkBR3hOy9iZBUFkn+uiRaxy7IHjrGPsk=",
         "cache": "force-cache"
       },
       {
@@ -1241,17 +1271,41 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
         "cache": "force-cache"
       },
       {
+        "virtualPath": "Ankany.Application.wasm",
+        "name": "Ankany.Application.r771ql7l4d.wasm",
+        "hash": "sha256-x1iXJx6pqGgee3jOlIOQw9LaG5bgzhQ17uqknGE9okc=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Ankany.Shared.wasm",
+        "name": "Ankany.Shared.4e6pntusdx.wasm",
+        "hash": "sha256-ZCg4FNFnA0Ku/XF+DfooHiDeTTrAsuxxEm+2QurMVPU=",
+        "cache": "force-cache"
+      },
+      {
         "virtualPath": "Ankany.Client.wasm",
-        "name": "Ankany.Client.2j8wlyeyrj.wasm",
-        "hash": "sha256-LlDJwJz2bCdosCEFjBZeDAt8rs0YZPzuogZw46bmvWk=",
+        "name": "Ankany.Client.92upi075oz.wasm",
+        "hash": "sha256-cWYke0223HYBKdqKzmJavmBDnaf9CMfPugc+T03bITk=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
+        "virtualPath": "Ankany.Application.pdb",
+        "name": "Ankany.Application.pbt8fhn5ss.pdb",
+        "hash": "sha256-i7bGjpW5lZCbd50R1QzvF9f2hQ/9bT5ERXCbEEakG34=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Ankany.Shared.pdb",
+        "name": "Ankany.Shared.1uoina53cp.pdb",
+        "hash": "sha256-x8Kkg7ZW8evs9X/MsDNygGOA7f5k7DlPU216XLenfzo=",
+        "cache": "force-cache"
+      },
+      {
         "virtualPath": "Ankany.Client.pdb",
-        "name": "Ankany.Client.kk5ngaqgkt.pdb",
-        "hash": "sha256-9JMI9vOFKQARSGD8SLwHXun1VVFsDbpvE3sSbn1L3Mw=",
+        "name": "Ankany.Client.xs7b4u694x.pdb",
+        "hash": "sha256-QVgwo1kCnWQpfx0eTyvi45syjzs/PT3ZPvC531QdEkE=",
         "cache": "force-cache"
       }
     ],
