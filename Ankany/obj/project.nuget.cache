@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "hy+hxo9vtKU=",
+  "success": true,
+  "projectFilePath": "/home/misa/code/project/Ankany/Ankany/Ankany.csproj",
+  "expectedPackageFiles": [
+    "/home/misa/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.8/microsoft.aspnetcore.app.internal.assets.10.0.8.nupkg.sha512",
+    "/home/misa/.nuget/packages/microsoft.aspnetcore.components.webassembly/10.0.8/microsoft.aspnetcore.components.webassembly.10.0.8.nupkg.sha512",
+    "/home/misa/.nuget/packages/microsoft.aspnetcore.components.webassembly.server/10.0.8/microsoft.aspnetcore.components.webassembly.server.10.0.8.nupkg.sha512",
+    "/home/misa/.nuget/packages/microsoft.dotnet.hotreload.webassembly.browser/10.0.108/microsoft.dotnet.hotreload.webassembly.browser.10.0.108.nupkg.sha512",
+    "/home/misa/.nuget/packages/microsoft.jsinterop.webassembly/10.0.8/microsoft.jsinterop.webassembly.10.0.8.nupkg.sha512"
+  ],
+  "logs": []
+}

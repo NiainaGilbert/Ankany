@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ankany.Client\Ankany.Client.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ankany.Application\Ankany.Application.csproj" />
+    <ProjectReference Include="..\Ankany.Infrastructure\Ankany.Infrastructure.csproj" />
+    <ProjectReference Include="..\Ankany.Shared\Ankany.Shared.csproj" />
+  </ItemGroup>
+
+</Project>
