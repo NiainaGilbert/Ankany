@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "Ankany.Client",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-eorMwO5/lDB2EXJaabpB5Px+4Sj3VJeqFJ62vMHxy9w=",
+    "hash": "sha256-+1oC8AU9LcUdFFRFFIhA+C8KntJXNZjG65JrqoKTw4s=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.rjbmzc4jpg.js"
@@ -104,12 +104,6 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
         "virtualPath": "Microsoft.AspNetCore.Metadata.wasm",
         "name": "Microsoft.AspNetCore.Metadata.uasewu79ej.wasm",
         "hash": "sha256-OnEeza99IHebTyHOi+PXeSyeYk69Z7W9SwASEAZzqOE=",
-        "cache": "force-cache"
-      },
-      {
-        "virtualPath": "Microsoft.DotNet.HotReload.WebAssembly.Browser.wasm",
-        "name": "Microsoft.DotNet.HotReload.WebAssembly.Browser.s11wtwmvgg.wasm",
-        "hash": "sha256-UKrH1UwXuIdedSqbgCSHLnj6e46Yw1M/+0KUKnM9TaM=",
         "cache": "force-cache"
       },
       {
@@ -1272,51 +1266,57 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Ankany.Application.wasm",
-        "name": "Ankany.Application.r771ql7l4d.wasm",
-        "hash": "sha256-x1iXJx6pqGgee3jOlIOQw9LaG5bgzhQ17uqknGE9okc=",
+        "name": "Ankany.Application.2reqpiy384.wasm",
+        "hash": "sha256-0hFaZzKNrnSaZ+dMXhnvM+1Q9+rSG6hRKrbel2ONxSU=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Shared.wasm",
-        "name": "Ankany.Shared.4e6pntusdx.wasm",
-        "hash": "sha256-ZCg4FNFnA0Ku/XF+DfooHiDeTTrAsuxxEm+2QurMVPU=",
+        "name": "Ankany.Shared.jfp1k1z22k.wasm",
+        "hash": "sha256-/x56yCECesIwruBepHcg0kyagswccQIDJ96tSyObPKo=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Microsoft.DotNet.HotReload.WebAssembly.Browser.wasm",
+        "name": "Microsoft.DotNet.HotReload.WebAssembly.Browser.s11wtwmvgg.wasm",
+        "hash": "sha256-UKrH1UwXuIdedSqbgCSHLnj6e46Yw1M/+0KUKnM9TaM=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Client.wasm",
-        "name": "Ankany.Client.92upi075oz.wasm",
-        "hash": "sha256-cWYke0223HYBKdqKzmJavmBDnaf9CMfPugc+T03bITk=",
+        "name": "Ankany.Client.ee1fojej58.wasm",
+        "hash": "sha256-KmddbtvxVfivURt/e00nj85tupLMD1D0OkaJ3oWgdpU=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "Ankany.Application.pdb",
-        "name": "Ankany.Application.pbt8fhn5ss.pdb",
-        "hash": "sha256-i7bGjpW5lZCbd50R1QzvF9f2hQ/9bT5ERXCbEEakG34=",
+        "name": "Ankany.Application.8jknxhxvw4.pdb",
+        "hash": "sha256-tDyOeG+jmEFB43Na1C7ImWVyeUFszJJAo15UKZ7KrXY=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Shared.pdb",
-        "name": "Ankany.Shared.1uoina53cp.pdb",
-        "hash": "sha256-x8Kkg7ZW8evs9X/MsDNygGOA7f5k7DlPU216XLenfzo=",
+        "name": "Ankany.Shared.npyaqlk08q.pdb",
+        "hash": "sha256-xSPx485ggbz2NPFRm17Y/XKg++0Ar5MGfZmVXNmiP9s=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Client.pdb",
-        "name": "Ankany.Client.xs7b4u694x.pdb",
-        "hash": "sha256-QVgwo1kCnWQpfx0eTyvi45syjzs/PT3ZPvC531QdEkE=",
+        "name": "Ankany.Client.1o8jjza4iy.pdb",
+        "hash": "sha256-obFiNkaVB2xcDVxPc8sgBV15NnCFHxS1R82pZHN2sbU=",
         "cache": "force-cache"
       }
     ],
     "libraryInitializers": [
       {
-        "name": "_content/Microsoft.DotNet.HotReload.WebAssembly.Browser/Microsoft.DotNet.HotReload.WebAssembly.Browser.99zm1jdh75.lib.module.js"
+        "name": "_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.p2tktok1gl.lib.module.js"
       }
     ],
     "modulesAfterConfigLoaded": [
       {
-        "name": "../_content/Microsoft.DotNet.HotReload.WebAssembly.Browser/Microsoft.DotNet.HotReload.WebAssembly.Browser.99zm1jdh75.lib.module.js"
+        "name": "../_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.p2tktok1gl.lib.module.js"
       }
     ]
   },

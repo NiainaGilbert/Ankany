@@ -17,55 +17,56 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v10.0
+build_property.EntryPointFilePath = 
 build_property.RootNamespace = Ankany
 build_property.RootNamespace = Ankany
-build_property.ProjectDir = /home/misa/code/project/Ankany/Ankany/
+build_property.ProjectDir = /home/gilbert/coding/projet/Ankany/Ankany/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
-build_property.RazorLangVersion = 9.0
+build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /home/misa/code/project/Ankany/Ankany
+build_property.MSBuildProjectDirectory = /home/gilbert/coding/projet/Ankany/Ankany
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[/home/misa/code/project/Ankany/Ankany/Components/App.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/App.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9BcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/misa/code/project/Ankany/Ankany/Components/Pages/Error.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/Pages/Error.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9FcnJvci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/misa/code/project/Ankany/Ankany/Components/Pages/Home.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Ib21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/misa/code/project/Ankany/Ankany/Components/Pages/NotFound.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/Pages/NotFound.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Ob3RGb3VuZC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/misa/code/project/Ankany/Ankany/Components/Pages/Weather.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/Pages/Weather.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9XZWF0aGVyLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/misa/code/project/Ankany/Ankany/Components/Routes.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/Routes.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9Sb3V0ZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/misa/code/project/Ankany/Ankany/Components/_Imports.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9fSW1wb3J0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/misa/code/project/Ankany/Ankany/Components/Layout/MainLayout.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvTWFpbkxheW91dC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-nagdw3svno
 
-[/home/misa/code/project/Ankany/Ankany/Components/Layout/NavMenu.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/Layout/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvTmF2TWVudS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-rqobc33czf
 
-[/home/misa/code/project/Ankany/Ankany/Components/Layout/ReconnectModal.razor]
+[/home/gilbert/coding/projet/Ankany/Ankany/Components/Layout/ReconnectModal.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-mqho96paif
