@@ -13,6 +13,8 @@ using Ankany.Application.Services.Interfaces;
 using Ankany.Infrastructure.Email;
 using Ankany.Infrastructure.Identity;
 using System.Text;
+using Ankany.Infrastructure.Equipements;
+using Ankany.Infrastructure.Salles;
 
 public partial class Program
 {
@@ -71,8 +73,14 @@ public partial class Program
         builder.Services.AddHttpContextAccessor();
         builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
         builder.Services.AddScoped<IEmailSenderService, SmtpSender>();
+
+        // --- Services Authentification / Identity ---
         builder.Services.AddScoped<IIdentityService, IdentityService>();
         builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+        // --- Services Application ---
+        builder.Services.AddScoped<ISalleService, SalleService>();
+        builder.Services.AddScoped<IEquipementService, EquipementService>();
  
 
         var app = builder.Build();

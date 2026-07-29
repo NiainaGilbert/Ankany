@@ -542,3 +542,7 @@
 /home/misa/code/project/Ankany/Ankany/bin/Debug/net10.0/MailKit.dll
 /home/misa/code/project/Ankany/Ankany/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /home/misa/code/project/Ankany/Ankany/bin/Debug/net10.0/MimeKit.dll
+/home/gilbert/coding/projet/Ankany/Ankany/bin/Debug/net10.0/BouncyCastle.Cryptography.dll
+/home/gilbert/coding/projet/Ankany/Ankany/bin/Debug/net10.0/MailKit.dll
+/home/gilbert/coding/projet/Ankany/Ankany/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/home/gilbert/coding/projet/Ankany/Ankany/bin/Debug/net10.0/MimeKit.dll

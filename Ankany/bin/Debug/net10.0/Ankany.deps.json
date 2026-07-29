@@ -519,14 +519,6 @@
           }
         }
       },
-      "Microsoft.DotNet.HotReload.WebAssembly.Browser/10.0.108": {
-        "runtime": {
-          "lib/net10.0/Microsoft.DotNet.HotReload.WebAssembly.Browser.dll": {
-            "assemblyVersion": "10.0.108.0",
-            "fileVersion": "10.1.826.23019"
-          }
-        }
-      },
       "Microsoft.EntityFrameworkCore/10.0.10": {
         "dependencies": {
           "Microsoft.EntityFrameworkCore.Abstractions": "10.0.10"
@@ -1043,8 +1035,7 @@
         "dependencies": {
           "Ankany.Application": "1.0.0",
           "Ankany.Shared": "1.0.0",
-          "Microsoft.AspNetCore.Components.WebAssembly": "10.0.8",
-          "Microsoft.DotNet.HotReload.WebAssembly.Browser": "10.0.108"
+          "Microsoft.AspNetCore.Components.WebAssembly": "10.0.8"
         },
         "runtime": {
           "Ankany.Client.dll": {
@@ -1226,13 +1217,6 @@
       "sha512": "sha512-TPCs0ldm7AWqcKmp6f/Xr+14sat7hx4rHfRlS4RgCURBH2thEWbAKEyX7cCWr63zVJVOJIJZTg2cBiUXa8ys6g==",
       "path": "microsoft.data.sqlite.core/10.0.10",
       "hashPath": "microsoft.data.sqlite.core.10.0.10.nupkg.sha512"
-    },
-    "Microsoft.DotNet.HotReload.WebAssembly.Browser/10.0.108": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-NLGmqCbkWslYuPGrOR8BRq3yTaYYTe8xtnRnCSNE3kwOBSjRhW60vH28l6s6/wywBPyjStfx94uuxJusGVWnhA==",
-      "path": "microsoft.dotnet.hotreload.webassembly.browser/10.0.108",
-      "hashPath": "microsoft.dotnet.hotreload.webassembly.browser.10.0.108.nupkg.sha512"
     },
     "Microsoft.EntityFrameworkCore/10.0.10": {
       "type": "package",
