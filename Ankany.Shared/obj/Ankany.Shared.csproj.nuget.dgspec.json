@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/gilbert/coding/projet/Ankany/Ankany.Shared/Ankany.Shared.csproj": {}
+    "/home/misa/code/project/Ankany/Ankany.Shared/Ankany.Shared.csproj": {}
   },
   "projects": {
-    "/home/gilbert/coding/projet/Ankany/Ankany.Shared/Ankany.Shared.csproj": {
+    "/home/misa/code/project/Ankany/Ankany.Shared/Ankany.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/gilbert/coding/projet/Ankany/Ankany.Shared/Ankany.Shared.csproj",
+        "projectUniqueName": "/home/misa/code/project/Ankany/Ankany.Shared/Ankany.Shared.csproj",
         "projectName": "Ankany.Shared",
-        "projectPath": "/home/gilbert/coding/projet/Ankany/Ankany.Shared/Ankany.Shared.csproj",
-        "packagesPath": "/home/gilbert/.nuget/packages/",
-        "outputPath": "/home/gilbert/coding/projet/Ankany/Ankany.Shared/obj/",
+        "projectPath": "/home/misa/code/project/Ankany/Ankany.Shared/Ankany.Shared.csproj",
+        "packagesPath": "/home/misa/.nuget/packages/",
+        "outputPath": "/home/misa/code/project/Ankany/Ankany.Shared/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/gilbert/.nuget/NuGet/NuGet.Config"
+          "/home/misa/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -24,7 +24,6 @@
         },
         "frameworks": {
           "net10.0": {
-            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -39,11 +38,10 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net10.0": {
-          "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
             "Microsoft.Extensions.Identity.Stores": {
@@ -67,7 +65,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/home/gilbert/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/home/misa/Package/dotnet-sdk-10.0.108-linux-x64/sdk/10.0.108/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

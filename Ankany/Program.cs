@@ -4,8 +4,15 @@ using Ankany.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using Ankany.Infrastructure.Persistence.Seed;
+using Ankany.Application.Common;
 using Ankany.Components;
+using Ankany.Application.Services.Interfaces;
+using Ankany.Infrastructure.Email;
+using Ankany.Infrastructure.Identity;
+using System.Text;
 
 public partial class Program
 {
@@ -28,17 +35,45 @@ public partial class Program
             .AddDefaultTokenProviders();
 
         // --- Authentification (JWT si API pure, sinon Cookie si Blazor Server classique) ---
-        // Exemple avec Cookie (par défaut avec Identity + Blazor Server) :
-        builder.Services.ConfigureApplicationCookie(options =>
-        {
-            options.LoginPath = "/Account/Login";
-            options.AccessDeniedPath = "/Account/AccessDenied";
-        });
+        builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
+        var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()!;
+
+        builder.Services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = jwtSettings.Issuer,
+                    ValidAudience = jwtSettings.Audience,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret))
+                };
+            });
+
+        builder.Services.AddAuthorization();
+        builder.Services.AddScoped<IJwtTokenGeneratorService, JwtTokenGenerator>();
+        builder.Services.AddScoped<IIdentityService, IdentityService>();
 
         // --- Services Blazor / API existants ---
         builder.Services.AddControllers();
         builder.Services.AddRazorComponents()
             .AddInteractiveWebAssemblyComponents();
+
+
+        // --- Services Mail ---
+        builder.Services.AddHttpContextAccessor();
+        builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+        builder.Services.AddScoped<IEmailSenderService, SmtpSender>();
+        builder.Services.AddScoped<IIdentityService, IdentityService>();
+        builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+ 
 
         var app = builder.Build();
 
@@ -48,6 +83,7 @@ public partial class Program
             app.UseHsts();
         }
 
+        app.UseAntiforgery();
         app.UseHttpsRedirection();
         app.UseStaticFiles();
 

@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("94aee2c6-e45e-4403-9541-a18a69fc10c4")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ankany")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9a801d1b5bd0aff816750d8e05d8cff748e6f873")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b2f4f30bae7f19979461d2d9f46b62d27f38f351")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ankany")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ankany")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

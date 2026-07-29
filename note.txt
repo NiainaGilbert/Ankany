@@ -1,0 +1,3 @@
+dotnet user-secrets init --project Ankany
+dotnet user-secrets set "EmailSettings:Password" "abcdefghijklmnop" --project Ankany
+dotnet user-secrets set "JwtSettings:Secret" "AnkanyJwtKey_7fK9mQ2vX8pL4sN6dR1wZ5aB3cE0uY9hT2gV8iP4" --project Ankany

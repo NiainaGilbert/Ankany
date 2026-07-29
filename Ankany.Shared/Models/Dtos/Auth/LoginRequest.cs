@@ -1,0 +1,8 @@
+// Ankany.Shared/Models/Dtos/Auth/LoginRequest.cs
+namespace Ankany.Shared.Models.Dtos.Auth;
+
+public class LoginRequest
+{
+    public string Email { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+}
