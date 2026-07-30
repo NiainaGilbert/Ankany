@@ -1,9 +1,12 @@
+using Ankany.Application.Entities;
 using Microsoft.AspNetCore.Identity;
+
+namespace Ankany.Infrastructure.Persistence;
 
 public static class IdentitySeeder
 {
     public static async Task SeedRolesAsync(
-        RoleManager<IdentityRole<int>> roleManager)
+        RoleManager<ApplicationRole> roleManager)
     {
         string[] roles =
         {
@@ -19,7 +22,7 @@ public static class IdentitySeeder
             if (!await roleManager.RoleExistsAsync(role))
             {
                 var result = await roleManager.CreateAsync(
-                    new IdentityRole<int>(role)
+                    new ApplicationRole { Name = role }
                 );
 
                 if (result.Succeeded)
@@ -30,7 +33,7 @@ public static class IdentitySeeder
                 {
                     Console.WriteLine($"Erreur création {role}");
 
-                    foreach(var error in result.Errors)
+                    foreach (var error in result.Errors)
                     {
                         Console.WriteLine(error.Description);
                     }

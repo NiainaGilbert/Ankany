@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ankany - Fandaharam-potoana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hanken Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Anton"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#6d5e00',
+            'primary-container': '#fde047',
+            'secondary-container': '#fd933d',
+            'surface-container': '#f4eddd',
+            'surface-container-low': '#faf3e3',
+            'surface-container-high': '#eee8d7',
+            background: '#fff9ed',
+            error: '#ba1a1a',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #fff9ed; }
+    h1, h2, h3, h4, .font-display { font-family: 'Anton', sans-serif; }
+    .brutalist-border { border: 4px solid #000000; }
+    .neo-shadow { box-shadow: 6px 6px 0px 0px #000000; }
+    .neo-shadow-sm { box-shadow: 3px 3px 0px 0px #000000; }
+    .sticker-rotate-left { transform: rotate(-1.5deg); }
+    .sticker-rotate-right { transform: rotate(1.5deg); }
+    .hatched-bg-gray {
+      background-color: #f4eddd;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #e0daca 10px, #e0daca 20px);
+    }
+  </style>
+</head>
+<body class="flex min-h-screen">
+
+  <!-- Sidebar Layout -->
+  <aside class="w-64 bg-surface-container border-r-4 border-black p-4 flex flex-col justify-between shrink-0 h-screen sticky top-0 z-30">
+    <div class="space-y-6">
+      <div class="space-y-2">
+        <h1 class="font-display text-4xl text-primary tracking-tighter uppercase leading-none">ANKANY</h1>
+        <p class="text-xs font-bold text-stone-500 uppercase tracking-widest leading-none">Université de Madagascar</p>
+        <div class="mt-4" id="role-badge-container"></div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="flex flex-col gap-2 mt-8">
+        <a href="dashboard.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Fandraisana</span>
+        </a>
+        <a href="find_rooms.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="door-open" class="w-4 h-4"></i>
+          <span>Efitra</span>
+        </a>
+        <a href="weekly_schedule.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all bg-primary-container text-black border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          <span>Fandaharam-potoana</span>
+        </a>
+        <a id="requests-nav" href="my_requests.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>Fangatahako</span>
+        </a>
+        <a id="admin-requests-nav" href="admin_requests.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Fangatahana Rehetra</span>
+        </a>
+        <a id="room-mgmt-nav" href="room_management.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Fitantanana Efitra</span>
+        </a>
+        <a id="stats-nav" href="stats_and_reports.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Antontan'isa</span>
+        </a>
+        <a href="settings.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span>Fikirakirana</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User Profile & Logout -->
+    <div class="border-t-4 border-black pt-4">
+      <div class="flex items-center gap-3 p-2 bg-surface-container-low border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mb-4">
+        <div class="w-10 h-10 border-2 border-black rounded-full overflow-hidden shrink-0 bg-white">
+          <img id="user-avatar" src="" alt="avatar" class="w-full h-full object-cover">
+        </div>
+        <div class="overflow-hidden">
+          <p class="font-sans font-black text-xs text-stone-500 uppercase tracking-wider leading-none">Miarahaba,</p>
+          <p id="user-name" class="font-sans font-black text-sm text-black truncate mt-1"></p>
+        </div>
+      </div>
+      <button onclick="logout()" class="w-full flex items-center justify-center gap-2 p-2 border-2 border-black font-sans font-black text-xs uppercase bg-[#ffd6d6] hover:bg-red-200 transition-all">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Schedule Page -->
+  <main class="flex-grow p-8 space-y-6 overflow-y-auto">
+    <!-- Week selection bar -->
+    <section class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3 bg-white border-4 border-black p-3 neo-shadow">
+        <button onclick="changeWeek(-1)" class="p-1 hover:bg-stone-100"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+        <span class="font-display text-lg md:text-xl px-4 tracking-tight" id="week-display-title">HERINANDRO 20-26 JOLAY 2026</span>
+        <button onclick="changeWeek(1)" class="p-1 hover:bg-stone-100"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="resetWeek()" class="bg-surface-container-high border-4 border-black px-6 py-2 font-sans font-black text-xs uppercase neo-shadow-sm hover:translate-y-[-2px] transition-all">ANKEHITRINY</button>
+        <a href="find_rooms.html" class="bg-primary-container border-4 border-black px-6 py-2 text-black font-sans font-black text-xs uppercase neo-shadow-sm hover:translate-y-[-2px] transition-all">HANAOVANA FIVORIANA</a>
+      </div>
+    </section>
+
+    <!-- Filters and Color Legend -->
+    <section class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b-2 border-dashed border-black pb-4">
+      <div>
+        <select id="category-select" onchange="renderSchedule()" class="appearance-none bg-white border-4 border-black pl-4 pr-10 py-2.5 font-sans font-black text-xs uppercase tracking-wider neo-shadow-sm focus:outline-none">
+          <option value="all">Efitrano rehetra</option>
+          <option value="amphi">Amphi</option>
+          <option value="salla">Salla de cours</option>
+          <option value="labo">Laboratoire</option>
+        </select>
+      </div>
+
+      <!-- Colors Legend -->
+      <div class="flex flex-wrap gap-2">
+        <div class="bg-[#a7f3d0] border-2 border-black px-3 py-1 font-sans font-black text-[10px] uppercase sticker-rotate-left">VOAEKENA (Approuvé)</div>
+        <div class="bg-[#fde047] border-2 border-black px-3 py-1 font-sans font-black text-[10px] uppercase rotate-1">MIANDRY (En attente)</div>
+        <div class="bg-[#93c5fd] border-2 border-black px-3 py-1 font-sans font-black text-[10px] uppercase sticker-rotate-right">BLOKY (Unavailable)</div>
+        <div class="hatched-bg-gray border-2 border-black px-3 py-1 font-sans font-black text-[10px] uppercase rotate-1">MALALAKA (Disponible)</div>
+      </div>
+    </section>
+
+    <!-- Calendar Table Container -->
+    <div class="border-4 border-black neo-shadow overflow-x-auto bg-white">
+      <table class="w-full border-collapse min-w-[1000px]">
+        <thead>
+          <tr class="border-b-4 border-black">
+            <th class="sticky left-0 z-20 bg-surface-container-high border-r-4 border-black p-4 text-left w-60 shrink-0">
+              <span class="font-display text-sm uppercase tracking-wider text-black">Efitrano / Ora</span>
+            </th>
+            <th class="border-r-4 border-black p-2 bg-stone-100 font-sans font-black text-xs text-center w-36">08:00 - 10:00</th>
+            <th class="border-r-4 border-black p-2 bg-stone-100 font-sans font-black text-xs text-center w-36">10:00 - 12:00</th>
+            <th class="border-r-4 border-black p-2 bg-stone-100 font-sans font-black text-xs text-center w-36">12:00 - 14:00</th>
+            <th class="border-r-4 border-black p-2 bg-stone-100 font-sans font-black text-xs text-center w-36">14:00 - 16:00</th>
+            <th class="border-r-4 border-black p-2 bg-stone-100 font-sans font-black text-xs text-center w-36">16:00 - 18:00</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-tbody">
+          <!-- Rendered dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script>
+    const ROOMS = [
+      { id: 'amphi-techno-01', name: 'AMPHI TECHNO 01', capacity: 400 },
+      { id: 'labo-informatika-b', name: 'LABO INFORMATIKA B', capacity: 25 },
+      { id: 'salla-seminera-04', name: 'SALLA SEMINERA 04', capacity: 15 },
+      { id: 'efitra-a102', name: 'Efitrano A102', capacity: 40 },
+      { id: 'amphitheatre-b', name: 'Amphithéâtre B', capacity: 120 },
+      { id: 'efitra-labo-2', name: 'Efitra Labo 2', capacity: 15 }
+    ];
+
+    const DEFAULT_BOOKINGS = [
+      { id: 'booking-1', roomId: 'amphi-techno-01', date: '2026-07-20', timeSlot: '08:00 - 10:00', requesterName: 'Jean R.', reason: "Fivorian'ny mpianatra mikasika ny vatsim-pianarana", status: 'approved' },
+      { id: 'booking-2', roomId: 'efitra-a102', date: '2026-07-20', timeSlot: '10:00 - 12:00', requesterName: 'Marie L.', reason: 'Atrikasa coding ho an\'ny vehivavy', status: 'pending' },
+      { id: 'booking-3', roomId: 'efitra-labo-2', date: '2026-07-20', timeSlot: '14:00 - 16:00', requesterName: 'Tahina A.', reason: 'Fikarohana sy famaranana tetikasa', status: 'rejected' },
+      { id: 'booking-4', roomId: 'salla-seminera-04', date: '2026-07-20', timeSlot: '14:00 - 16:00', requesterName: 'Dr. Rahary', reason: 'Seminaire Master Informatique', status: 'approved' },
+      { id: 'booking-5', roomId: 'amphi-techno-01', date: '2026-07-20', timeSlot: '10:00 - 12:00', requesterName: 'Lojistika Team', reason: 'Fikojakojana fitaovana', status: 'unavailable' }
+    ];
+
+    // Load active profile
+    const userStr = localStorage.getItem('ankany_user');
+    if (!userStr) window.location.href = 'login.html';
+    const currentUser = JSON.parse(userStr);
+    document.getElementById('user-name').innerText = currentUser.name;
+    document.getElementById('user-avatar').src = currentUser.avatarUrl;
+
+    const badgeContainer = document.getElementById('role-badge-container');
+    if (currentUser.role === 'admin') {
+      badgeContainer.innerHTML = `<div class="bg-primary-container text-black font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">DEPÔLEMANTAN'NY LOJISTIKA</div>`;
+      document.getElementById('admin-requests-nav').classList.remove('hidden');
+      document.getElementById('room-mgmt-nav').classList.remove('hidden');
+      document.getElementById('stats-nav').classList.remove('hidden');
+      document.getElementById('requests-nav').classList.add('hidden');
+    } else {
+      let roleLabel = currentUser.role === 'teacher' ? 'MPAMPIANATRA' : 'MPIANATRA PORTAL';
+      let badgeColor = currentUser.role === 'teacher' ? 'bg-[#a43073] text-white' : 'bg-[#fd933d] text-white';
+      badgeContainer.innerHTML = `<div class="${badgeColor} font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">${roleLabel}</div>`;
+    }
+
+    // Weekly offset states
+    const WEEKS_LIST = [
+      'HERINANDRO 20-26 JOLAY 2026',
+      'HERINANDRO 27 JOLAY - 02 AOGOSITRA 2026',
+      'HERINANDRO 03-09 AOGOSITRA 2026'
+    ];
+    let currentWeekIdx = 0;
+
+    function changeWeek(direction) {
+      currentWeekIdx = Math.max(0, Math.min(WEEKS_LIST.length - 1, currentWeekIdx + direction));
+      document.getElementById('week-display-title').innerText = WEEKS_LIST[currentWeekIdx];
+      renderSchedule();
+    }
+
+    function resetWeek() {
+      currentWeekIdx = 0;
+      document.getElementById('week-display-title').innerText = WEEKS_LIST[currentWeekIdx];
+      renderSchedule();
+    }
+
+    // Bookings collection
+    if (!localStorage.getItem('ankany_bookings')) {
+      localStorage.setItem('ankany_bookings', JSON.stringify(DEFAULT_BOOKINGS));
+    }
+
+    const TIME_SLOTS = [
+      '08:00 - 10:00',
+      '10:00 - 12:00',
+      '12:00 - 14:00',
+      '14:00 - 16:00',
+      '16:00 - 18:00'
+    ];
+
+    function renderSchedule() {
+      const tbody = document.getElementById('schedule-tbody');
+      tbody.innerHTML = '';
+
+      const category = document.getElementById('category-select').value;
+      const bookings = JSON.parse(localStorage.getItem('ankany_bookings') || '[]');
+
+      ROOMS.forEach(room => {
+        // filter by category
+        if (category === 'amphi' && !room.name.toLowerCase().includes('amphi')) return;
+        if (category === 'salla' && !room.name.toLowerCase().includes('sall') && !room.name.toLowerCase().includes('efitran')) return;
+        if (category === 'labo' && !room.name.toLowerCase().includes('labo')) return;
+
+        let rowHTML = `
+          <tr class="border-b-4 border-black hover:bg-stone-50 transition-colors">
+            <td class="sticky left-0 z-10 bg-white border-r-4 border-black p-4 shrink-0">
+              <div class="flex flex-col gap-1">
+                <span class="font-sans font-black text-base text-black uppercase leading-tight">${room.name}</span>
+                <span class="bg-black text-white text-[10px] font-sans font-black px-2 py-0.5 self-start tracking-wide uppercase">${room.capacity} mpianatra</span>
+              </div>
+            </td>
+        `;
+
+        TIME_SLOTS.forEach(slot => {
+          // Find if there is a booking for this room, on this slot
+          // Since we simulate offset, let's matches only if currentWeekIdx is 0 (first week)
+          const match = currentWeekIdx === 0 ? bookings.find(b => b.roomId === room.id && b.timeSlot === slot) : null;
+
+          if (match && match.status !== 'rejected') {
+            let bgClass = 'bg-[#a7f3d0]';
+            if (match.status === 'pending') bgClass = 'bg-[#fde047]';
+            if (match.status === 'unavailable') bgClass = 'bg-[#93c5fd]';
+
+            rowHTML += `
+              <td class="border-r-4 border-black p-1.5 h-20 min-w-[150px] text-center relative">
+                <div class="${bgClass} border-2 border-black p-2 h-full flex flex-col justify-center items-center text-center rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+                  <span class="font-sans font-black text-[10px] uppercase leading-tight line-clamp-2">${match.reason}</span>
+                  <span class="text-[8px] font-bold opacity-75 mt-0.5 uppercase">${match.requesterName}</span>
+                </div>
+              </td>
+            `;
+          } else {
+            rowHTML += `
+              <td class="border-r-4 border-black hatched-bg-gray relative h-20 min-w-[150px] hover:bg-stone-100 group">
+                <button onclick="quickBook('${room.id}', '${slot}')" class="absolute inset-0 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity bg-black/10 backdrop-blur-[1px] cursor-pointer">
+                  <span class="bg-primary-container border-2 border-black px-2 py-1 font-sans font-black text-[10px] uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">HOFANANA</span>
+                </button>
+              </td>
+            `;
+          }
+        });
+
+        rowHTML += `</tr>`;
+        tbody.innerHTML += rowHTML;
+      });
+    }
+
+    window.quickBook = function(roomId, slot) {
+      localStorage.setItem('booking_selected_room', roomId);
+      window.location.href = 'book_room.html';
+    };
+
+    function logout() {
+      localStorage.removeItem('ankany_user');
+      window.location.href = 'login.html';
+    }
+
+    renderSchedule();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

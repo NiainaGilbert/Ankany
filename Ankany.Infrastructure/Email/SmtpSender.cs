@@ -7,7 +7,7 @@ using Ankany.Application.Services.Interfaces;
 namespace Ankany.Infrastructure.Email;
 public class SmtpSender : IEmailSenderService
 {
-    public readonly EmailSettings _settings;
+    private readonly EmailSettings _settings;
 
     public SmtpSender(IOptions<EmailSettings> settings)
     {

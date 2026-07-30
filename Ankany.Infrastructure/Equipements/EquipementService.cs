@@ -5,7 +5,7 @@ using Ankany.Infrastructure.Persistence;
 using Ankany.Shared.Models.Dtos.Equipements;
 using Microsoft.EntityFrameworkCore;
 
-namespace Ankany.Infrastructure.Equipement;
+namespace Ankany.Infrastructure.Equipements;
 
 public class EquipementService : IEquipementService
 {

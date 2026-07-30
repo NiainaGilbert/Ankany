@@ -6,7 +6,7 @@ using Ankany.Shared.Models.Dtos.Equipements;
 using Ankany.Shared.Models.Dtos.Salles;
 using Microsoft.EntityFrameworkCore;
 
-namespace Ankany.Infrastructure.Services;
+namespace Ankany.Infrastructure.Salles;
 
 public class SalleService : ISalleService
 {

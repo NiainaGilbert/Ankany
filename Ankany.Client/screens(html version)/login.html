@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ankany - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hanken Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Anton"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#6d5e00',
+            'primary-container': '#fde047',
+            'secondary-container': '#fd933d',
+            'surface-container': '#f4eddd',
+            'surface-container-low': '#faf3e3',
+            'surface-container-high': '#eee8d7',
+            background: '#fff9ed',
+            error: '#ba1a1a',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #fff9ed; }
+    h1, h2, .font-display { font-family: 'Anton', sans-serif; }
+    .brutalist-border { border: 4px solid #000000; }
+    .brutalist-input { border: 4px solid #000000; outline: none; }
+    .brutalist-input:focus { box-shadow: 4px 4px 0px 0px #2563eb; transform: translate(-2px, -2px); }
+    .neo-shadow { box-shadow: 6px 6px 0px 0px #000000; }
+    .neo-shadow-sm { box-shadow: 4px 4px 0px 0px #000000; }
+    .sticker-rotate-left { transform: rotate(-2deg); }
+    .sticker-rotate-right { transform: rotate(1.5deg); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+
+  <!-- Background text labels for retro vibe -->
+  <div class="absolute top-10 left-10 text-[80px] md:text-[140px] font-display text-surface-container-high select-none pointer-events-none opacity-20 -z-10 tracking-tighter uppercase">
+    ANKANY
+  </div>
+  <div class="absolute bottom-10 right-10 text-[60px] md:text-[100px] font-display text-surface-container-high select-none pointer-events-none opacity-20 -z-10 tracking-tighter uppercase rotate-12">
+    LOJISTIKA
+  </div>
+
+  <!-- Main Login Card -->
+  <div class="w-full max-w-xl bg-white brutalist-border neo-shadow p-6 md:p-8 space-y-8">
+    <div class="text-center space-y-2 relative">
+      <div class="bg-secondary-container text-white font-sans font-black text-[10px] px-3 py-1 border-2 border-black absolute -top-12 left-1/2 -translate-x-1/2 uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+        SEKRETERIATY LOJISTIKA
+      </div>
+      <h1 class="font-display text-5xl md:text-6xl text-primary tracking-tighter uppercase leading-none mt-2">
+        ANKANY
+      </h1>
+      <p class="font-sans font-black text-xs text-stone-500 uppercase tracking-widest leading-none">
+        Université de Madagascar
+      </p>
+    </div>
+
+    <!-- Accounts Selector -->
+    <div class="space-y-3">
+      <label class="block font-sans font-black text-xs uppercase tracking-wider text-stone-600 text-center">
+        Mifidiana karazana kaonty (Choisir un profil d'accès)
+      </label>
+      <div class="grid grid-cols-3 gap-3" id="role-selector">
+        <button onclick="selectRole('student', 'tahina.a@univ-antananarivo.mg')" class="role-btn p-3 border-2 border-black bg-primary-container ring-4 ring-black scale-95 transition-all flex flex-col items-center justify-center gap-2 select-none relative shadow-none translate-y-1">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          <span class="font-sans font-black text-[10px] uppercase tracking-wider">Mpianatra</span>
+        </button>
+        <button onclick="selectRole('teacher', 'rahary.dr@univ-antananarivo.mg')" class="role-btn p-3 border-2 border-black bg-white hover:bg-surface-container-high transition-all flex flex-col items-center justify-center gap-2 select-none relative shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+          <i data-lucide="briefcase" class="w-6 h-6"></i>
+          <span class="font-sans font-black text-[10px] uppercase tracking-wider">Mpampianatra</span>
+        </button>
+        <button onclick="selectRole('admin', 'admin.lojistika@univ-antananarivo.mg')" class="role-btn p-3 border-2 border-black bg-white hover:bg-surface-container-high transition-all flex flex-col items-center justify-center gap-2 select-none relative shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+          <span class="font-sans font-black text-[10px] uppercase tracking-wider">Lojistika</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Login inputs form -->
+    <form class="space-y-5" onsubmit="handleLogin(event)">
+      <div class="space-y-1">
+        <label class="block font-sans font-black text-xs uppercase text-black">Mailaka</label>
+        <div class="relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </span>
+          <input id="email-field" type="email" value="tahina.a@univ-antananarivo.mg" class="w-full bg-white brutalist-input pl-10 pr-3 py-3 text-sm font-sans" required>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <div class="flex justify-between items-center">
+          <label class="block font-sans font-black text-xs uppercase text-black">Teny Miafina</label>
+          <a href="#" onclick="alert('Password verification is disabled for testing. Use any password to log in.')" class="font-sans font-black text-[10px] uppercase text-primary hover:underline">Hadinon'ny teny miafina?</a>
+        </div>
+        <div class="relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </span>
+          <input id="password-field" type="password" value="password123" class="w-full bg-white brutalist-input pl-10 pr-3 py-3 text-sm font-sans" required>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <button type="submit" class="w-full py-4 bg-[#00e676] hover:bg-emerald-400 text-black brutalist-border font-display text-xl uppercase neo-shadow-sm hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-100 flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-5 h-5"></i>
+          <span>HAMPIDITRA KAONTINAREO</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="text-center pt-2 border-t-2 border-dashed border-stone-300">
+      <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">
+        ANKANY ROOM MANAGEMENT SYSTEM © 2026
+      </p>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    
+    let activeRole = 'student';
+
+    function selectRole(role, defaultEmail) {
+      activeRole = role;
+      document.getElementById('email-field').value = defaultEmail;
+      
+      const buttons = document.querySelectorAll('#role-selector button');
+      buttons.forEach(btn => {
+        btn.className = "role-btn p-3 border-2 border-black bg-white hover:bg-surface-container-high transition-all flex flex-col items-center justify-center gap-2 select-none relative shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]";
+      });
+      
+      const activeBtn = event.currentTarget;
+      let activeColorClass = "bg-primary-container";
+      if (role === 'teacher') activeColorClass = "bg-[#a43073] text-white";
+      if (role === 'admin') activeColorClass = "bg-secondary-container text-white";
+
+      activeBtn.className = `role-btn p-3 border-2 border-black ${activeColorClass} ring-4 ring-black scale-95 transition-all flex flex-col items-center justify-center gap-2 select-none relative shadow-none translate-y-1`;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email-field').value;
+      const userProfile = {
+        name: activeRole === 'student' ? 'Tahina A.' : activeRole === 'teacher' ? 'Dr. Rahary' : 'Chef Lojistika',
+        role: activeRole,
+        avatarUrl: activeRole === 'student' ? 'https://lh3.googleusercontent.com/aida-public/AB6AXuCpxteNKNvb2dA7PpOvQTXt42xsH6aXdoe3g8XGykuE8qEOyEl7w_Ky9Y2zG7okwdTKPYaIv3P6b6K6ZaZV9G9SS2sYzFHBPIfaUMFPK13eZ3miZagxwM2A1onQIIsD6Rzr8mqSgxOpX2tBnwMpqCu9C50AJUjTkxXVEod5xU4lQPvbco492HdpPwv0Cv2HeW5H7BufI0vdSbVhoglYlYLSU2-KKUR1RKVN4JVjI-Ecn_pdY7MPlsAVvQ' : activeRole === 'teacher' ? 'https://lh3.googleusercontent.com/aida-public/AB6AXuD_fjUEhHNwKc03diBnMWhdOqeYGyLBXOmbcuVP9Fi89gPbo0on48235mEH2JijX_P3u5oPmYCwDtp8LBp9H1n6zNNc-MJSJEBXrA9avwO4zkmlwOYeZ4yk_UZJvDNod-Q98zhmgj2E2MJwnPUJYFBSU3UzmgOP8hQ25g9n_UAlTfz4VkMSUosoRoorcic7x4poLu19jDu5IPinoCzjn2sOzOU2Jx9xe0z0hBqkShfv6vhagq6Gfosy4Q' : 'https://lh3.googleusercontent.com/aida-public/AB6AXuDF_HScpMqrp1bKNUkqBtkHDE0kSPgV0BA0OjOwHWpIu3tc0-n6aZ2cnhXXJbNz1GKPg2kytdd4e01RehPPpJxLQJLh07B-CGk9YI-_xqD6F7EC99oWldQfrZV3Vzt6Ujm6--aAFeY5611vDKJdWzfp66VQBXBwFVwZej41I87iP3tvrkaHZFqMiy1YfmPE-eYYAEwTPV5qzsMGZ6-ROYzHL6gctmyYMTFwFSlqMpCpXxxqZ3QvFHG2yg',
+        email: email
+      };
+      
+      localStorage.setItem('ankany_user', JSON.stringify(userProfile));
+      alert('Tafiditra soa aman-tsara! Redirecting to Dashboard...');
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

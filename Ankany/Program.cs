@@ -15,6 +15,10 @@ using Ankany.Infrastructure.Identity;
 using System.Text;
 using Ankany.Infrastructure.Equipements;
 using Ankany.Infrastructure.Salles;
+using Ankany.Infrastructure.Stats;
+using Ankany.Infrastructure.UserProfile;
+using Ankany.Infrastructure.Indisponibilite;
+using Ankany.Infrastructure.Reservations;
 
 public partial class Program
 {
@@ -74,15 +78,15 @@ public partial class Program
         builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
         builder.Services.AddScoped<IEmailSenderService, SmtpSender>();
 
-        // --- Services Authentification / Identity ---
-        builder.Services.AddScoped<IIdentityService, IdentityService>();
         builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
         // --- Services Application ---
         builder.Services.AddScoped<ISalleService, SalleService>();
         builder.Services.AddScoped<IEquipementService, EquipementService>();
- 
-
+        builder.Services.AddScoped<IReservationService, ReservationService>();
+        builder.Services.AddScoped<IStatsService, StatsService>();
+        builder.Services.AddScoped<IUserProfileService, UserProfileService>();
+        builder.Services.AddScoped<IIndisponibiliteService, IndisponibiliteService>();
         var app = builder.Build();
 
         if (!app.Environment.IsDevelopment())

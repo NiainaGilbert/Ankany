@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ankany - Fikirakirana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hanken Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Anton"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#6d5e00',
+            'primary-container': '#fde047',
+            'secondary-container': '#fd933d',
+            'surface-container': '#f4eddd',
+            'surface-container-low': '#faf3e3',
+            'surface-container-high': '#eee8d7',
+            background: '#fff9ed',
+            error: '#ba1a1a',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #fff9ed; }
+    h1, h2, h3, h4, .font-display { font-family: 'Anton', sans-serif; }
+    .brutalist-border { border: 4px solid #000000; }
+    .brutalist-input { border: 4px solid #000000; outline: none; }
+    .brutalist-input:focus { box-shadow: 4px 4px 0px 0px #2563eb; transform: translate(-2px, -2px); }
+    .neo-shadow { box-shadow: 6px 6px 0px 0px #000000; }
+    .neo-shadow-sm { box-shadow: 3px 3px 0px 0px #000000; }
+    .sticker-rotate-left { transform: rotate(-1.5deg); }
+    .sticker-rotate-right { transform: rotate(1.5deg); }
+  </style>
+</head>
+<body class="flex min-h-screen">
+
+  <!-- Sidebar Layout -->
+  <aside class="w-64 bg-surface-container border-r-4 border-black p-4 flex flex-col justify-between shrink-0 h-screen sticky top-0 z-30">
+    <div class="space-y-6">
+      <div class="space-y-2">
+        <h1 class="font-display text-4xl text-primary tracking-tighter uppercase leading-none">ANKANY</h1>
+        <p class="text-xs font-bold text-stone-500 uppercase tracking-widest leading-none">Université de Madagascar</p>
+        <div class="mt-4" id="role-badge-container"></div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="flex flex-col gap-2 mt-8">
+        <a href="dashboard.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Fandraisana</span>
+        </a>
+        <a href="find_rooms.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="door-open" class="w-4 h-4"></i>
+          <span>Efitra</span>
+        </a>
+        <a href="weekly_schedule.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          <span>Fandaharam-potoana</span>
+        </a>
+        <a id="requests-nav" href="my_requests.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>Fangatahako</span>
+        </a>
+        <a id="admin-requests-nav" href="admin_requests.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Fangatahana Rehetra</span>
+        </a>
+        <a id="room-mgmt-nav" href="room_management.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Fitantanana Efitra</span>
+        </a>
+        <a id="stats-nav" href="stats_and_reports.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Antontan'isa</span>
+        </a>
+        <a href="settings.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all bg-primary-container text-black border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span>Fikirakirana</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User Profile & Logout -->
+    <div class="border-t-4 border-black pt-4">
+      <div class="flex items-center gap-3 p-2 bg-surface-container-low border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mb-4">
+        <div class="w-10 h-10 border-2 border-black rounded-full overflow-hidden shrink-0 bg-white">
+          <img id="user-avatar" src="" alt="avatar" class="w-full h-full object-cover">
+        </div>
+        <div class="overflow-hidden">
+          <p class="font-sans font-black text-xs text-stone-500 uppercase tracking-wider leading-none">Miarahaba,</p>
+          <p id="user-name" class="font-sans font-black text-sm text-black truncate mt-1"></p>
+        </div>
+      </div>
+      <button onclick="logout()" class="w-full flex items-center justify-center gap-2 p-2 border-2 border-black font-sans font-black text-xs uppercase bg-[#ffd6d6] hover:bg-red-200 transition-all">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main View -->
+  <main class="flex-grow p-8 space-y-8 overflow-y-auto">
+    <!-- Header -->
+    <header class="border-b-4 border-black pb-4">
+      <h1 class="font-display text-4xl uppercase tracking-tight text-primary">FIKIRAKIRANA SY MOMBA ANAO</h1>
+      <h3 class="font-sans font-black text-sm text-stone-500 uppercase tracking-wider">Hanova ny mombamomba anao sy ny fepetra fidirana</h3>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Edit Profile Card (7 cols) -->
+      <section class="lg:col-span-8 bg-white border-4 border-black p-6 md:p-8 neo-shadow space-y-6">
+        <h3 class="font-display text-2xl uppercase border-b-4 border-black pb-1 text-black">MOMBA NY KAONTINAO</h3>
+        
+        <form onsubmit="saveProfile(event)" class="space-y-6">
+          <!-- Avatar Choice Grid -->
+          <div class="space-y-2">
+            <label class="block font-sans font-black text-xs uppercase text-stone-600">Sary famantarana (Avatar)</label>
+            <div class="flex gap-4 items-center">
+              <div class="w-16 h-16 border-4 border-black rounded-full overflow-hidden shrink-0 bg-white">
+                <img id="edit-avatar-preview" src="" alt="avatar" class="w-full h-full object-cover">
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="changeAvatar('https://lh3.googleusercontent.com/aida-public/AB6AXuCpxteNKNvb2dA7PpOvQTXt42xsH6aXdoe3g8XGykuE8qEOyEl7w_Ky9Y2zG7okwdTKPYaIv3P6b6K6ZaZV9G9SS2sYzFHBPIfaUMFPK13eZ3miZagxwM2A1onQIIsD6Rzr8mqSgxOpX2tBnwMpqCu9C50AJUjTkxXVEod5xU4lQPvbco492HdpPwv0Cv2HeW5H7BufI0vdSbVhoglYlYLSU2-KKUR1RKVN4JVjI-Ecn_pdY7MPlsAVvQ')" class="w-10 h-10 border-2 border-black rounded-full overflow-hidden hover:scale-105 transition-transform"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpxteNKNvb2dA7PpOvQTXt42xsH6aXdoe3g8XGykuE8qEOyEl7w_Ky9Y2zG7okwdTKPYaIv3P6b6K6ZaZV9G9SS2sYzFHBPIfaUMFPK13eZ3miZagxwM2A1onQIIsD6Rzr8mqSgxOpX2tBnwMpqCu9C50AJUjTkxXVEod5xU4lQPvbco492HdpPwv0Cv2HeW5H7BufI0vdSbVhoglYlYLSU2-KKUR1RKVN4JVjI-Ecn_pdY7MPlsAVvQ" class="w-full h-full object-cover"></button>
+                <button type="button" onclick="changeAvatar('https://lh3.googleusercontent.com/aida-public/AB6AXuD_fjUEhHNwKc03diBnMWhdOqeYGyLBXOmbcuVP9Fi89gPbo0on48235mEH2JijX_P3u5oPmYCwDtp8LBp9H1n6zNNc-MJSJEBXrA9avwO4zkmlwOYeZ4yk_UZJvDNod-Q98zhmgj2E2MJwnPUJYFBSU3UzmgOP8hQ25g9n_UAlTfz4VkMSUosoRoorcic7x4poLu19jDu5IPinoCzjn2sOzOU2Jx9xe0z0hBqkShfv6vhagq6Gfosy4Q')" class="w-10 h-10 border-2 border-black rounded-full overflow-hidden hover:scale-105 transition-transform"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_fjUEhHNwKc03diBnMWhdOqeYGyLBXOmbcuVP9Fi89gPbo0on48235mEH2JijX_P3u5oPmYCwDtp8LBp9H1n6zNNc-MJSJEBXrA9avwO4zkmlwOYeZ4yk_UZJvDNod-Q98zhmgj2E2MJwnPUJYFBSU3UzmgOP8hQ25g9n_UAlTfz4VkMSUosoRoorcic7x4poLu19jDu5IPinoCzjn2sOzOU2Jx9xe0z0hBqkShfv6vhagq6Gfosy4Q" class="w-full h-full object-cover"></button>
+                <button type="button" onclick="changeAvatar('https://lh3.googleusercontent.com/aida-public/AB6AXuDF_HScpMqrp1bKNUkqBtkHDE0kSPgV0BA0OjOwHWpIu3tc0-n6aZ2cnhXXJbNz1GKPg2kytdd4e01RehPPpJxLQJLh07B-CGk9YI-_xqD6F7EC99oWldQfrZV3Vzt6Ujm6--aAFeY5611vDKJdWzfp66VQBXBwFVwZej41I87iP3tvrkaHZFqMiy1YfmPE-eYYAEwTPV5qzsMGZ6-ROYzHL6gctmyYMTFwFSlqMpCpXxxqZ3QvFHG2yg')" class="w-10 h-10 border-2 border-black rounded-full overflow-hidden hover:scale-105 transition-transform"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF_HScpMqrp1bKNUkqBtkHDE0kSPgV0BA0OjOwHWpIu3tc0-n6aZ2cnhXXJbNz1GKPg2kytdd4e01RehPPpJxLQJLh07B-CGk9YI-_xqD6F7EC99oWldQfrZV3Vzt6Ujm6--aAFeY5611vDKJdWzfp66VQBXBwFVwZej41I87iP3tvrkaHZFqMiy1YfmPE-eYYAEwTPV5qzsMGZ6-ROYzHL6gctmyYMTFwFSlqMpCpXxxqZ3QvFHG2yg" class="w-full h-full object-cover"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block font-sans font-black text-xs uppercase text-stone-600">Anarana feno (Nom complet)</label>
+            <input type="text" id="edit-name" class="w-full bg-white brutalist-input p-3 text-sm font-sans" required>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block font-sans font-black text-xs uppercase text-stone-600">Mailaka (Adresse email)</label>
+            <input type="email" id="edit-email" class="w-full bg-stone-100 border-4 border-black p-3 text-sm font-sans text-stone-600 cursor-not-allowed" disabled>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block font-sans font-black text-xs uppercase text-stone-600">Laharana finday (Téléphone)</label>
+            <input type="text" id="edit-phone" placeholder="Ohatra: +261 34 00 000 00" class="w-full bg-white brutalist-input p-3 text-sm font-sans" value="+261 34 88 123 45">
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full py-4 bg-[#00e676] hover:bg-emerald-400 text-black border-4 border-black font-display text-xl uppercase neo-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2">
+              <i data-lucide="save" class="w-5 h-5"></i>
+              <span>TEHIRIZINA NY FANONTANIANA</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Password Card and Support (5 cols) -->
+      <section class="lg:col-span-4 space-y-8">
+        
+        <!-- Password block -->
+        <div class="bg-surface-container border-4 border-black p-6 neo-shadow space-y-4">
+          <h3 class="font-display text-2xl uppercase border-b-4 border-black pb-1">Teny Miafina</h3>
+          
+          <form onsubmit="savePassword(event)" class="space-y-3">
+            <div class="space-y-1">
+              <label class="block font-sans font-black text-xs uppercase text-stone-600">Teny miafina taloha</label>
+              <input type="password" placeholder="••••••••" class="w-full bg-white brutalist-input p-2.5 text-sm" required>
+            </div>
+            <div class="space-y-1">
+              <label class="block font-sans font-black text-xs uppercase text-stone-600">Teny miafina vaovao</label>
+              <input type="password" placeholder="••••••••" class="w-full bg-white brutalist-input p-2.5 text-sm" required>
+            </div>
+            <div class="pt-2">
+              <button type="submit" class="w-full py-2.5 bg-black text-white border-2 border-black font-sans font-black text-xs uppercase hover:bg-stone-900 transition-colors">Hanova Teny Miafina</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Support Info sticker -->
+        <div class="border-4 border-black p-5 bg-[#ffe24c] neo-shadow sticker-rotate-right space-y-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="help-circle" class="w-6 h-6 text-black"></i>
+            <h4 class="font-sans font-black text-sm uppercase">FIKIRAKIRANA TEKNIKA</h4>
+          </div>
+          <p class="text-xs font-bold leading-relaxed text-black">
+            Misy olana ve? Mifandraisa amin'ny ekipan'ny sekreteriata lojistika eto amin'ny Ankatso mba hanampy anao amin'ny fanofana efitra.
+          </p>
+          <div class="pt-2">
+            <a href="mailto:support.lojistika@univ-antananarivo.mg" class="bg-white border-2 border-black text-black px-4 py-2 font-sans font-black text-[10px] uppercase inline-block neo-shadow-sm hover:translate-y-[-1px]">HAMPIDITRA EMAIL</a>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    // Load active profile
+    const userStr = localStorage.getItem('ankany_user');
+    if (!userStr) window.location.href = 'login.html';
+    const currentUser = JSON.parse(userStr);
+
+    // Populate inputs
+    document.getElementById('user-name').innerText = currentUser.name;
+    document.getElementById('user-avatar').src = currentUser.avatarUrl;
+    document.getElementById('edit-avatar-preview').src = currentUser.avatarUrl;
+    document.getElementById('edit-name').value = currentUser.name;
+    document.getElementById('edit-email').value = currentUser.email;
+
+    const badgeContainer = document.getElementById('role-badge-container');
+    if (currentUser.role === 'admin') {
+      badgeContainer.innerHTML = `<div class="bg-primary-container text-black font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">DEPÔLEMANTAN'NY LOJISTIKA</div>`;
+      document.getElementById('admin-requests-nav').classList.remove('hidden');
+      document.getElementById('room-mgmt-nav').classList.remove('hidden');
+      document.getElementById('stats-nav').classList.remove('hidden');
+      document.getElementById('requests-nav').classList.add('hidden');
+    } else {
+      let roleLabel = currentUser.role === 'teacher' ? 'MPAMPIANATRA' : 'MPIANATRA PORTAL';
+      let badgeColor = currentUser.role === 'teacher' ? 'bg-[#a43073] text-white' : 'bg-[#fd933d] text-white';
+      badgeContainer.innerHTML = `<div class="${badgeColor} font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">${roleLabel}</div>`;
+    }
+
+    let selectedAvatarUrl = currentUser.avatarUrl;
+    window.changeAvatar = function(url) {
+      selectedAvatarUrl = url;
+      document.getElementById('edit-avatar-preview').src = url;
+    };
+
+    window.saveProfile = function(e) {
+      e.preventDefault();
+      const newName = document.getElementById('edit-name').value;
+      const newPhone = document.getElementById('edit-phone').value;
+
+      currentUser.name = newName;
+      currentUser.avatarUrl = selectedAvatarUrl;
+      localStorage.setItem('ankany_user', JSON.stringify(currentUser));
+
+      // Refresh layout headers
+      document.getElementById('user-name').innerText = newName;
+      document.getElementById('user-avatar').src = selectedAvatarUrl;
+
+      alert('Tehirizina soa aman-tsara ny mombamomba anao!');
+    };
+
+    window.savePassword = function(e) {
+      e.preventDefault();
+      alert('Tena miafina vaovao voaray soa aman-tsara!');
+    };
+
+    function logout() {
+      localStorage.removeItem('ankany_user');
+      window.location.href = 'login.html';
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

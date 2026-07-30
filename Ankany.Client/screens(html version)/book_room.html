@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ankany - Hamandrika Efitrano</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hanken Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Anton"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#6d5e00',
+            'primary-container': '#fde047',
+            'secondary-container': '#fd933d',
+            'surface-container': '#f4eddd',
+            'surface-container-low': '#faf3e3',
+            'surface-container-high': '#eee8d7',
+            background: '#fff9ed',
+            error: '#ba1a1a',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #fff9ed; }
+    h1, h2, h3, h4, .font-display { font-family: 'Anton', sans-serif; }
+    .brutalist-border { border: 4px solid #000000; }
+    .brutalist-input { border: 4px solid #000000; outline: none; }
+    .brutalist-input:focus { box-shadow: 4px 4px 0px 0px #2563eb; transform: translate(-2px, -2px); }
+    .neo-shadow { box-shadow: 6px 6px 0px 0px #000000; }
+    .neo-shadow-sm { box-shadow: 3px 3px 0px 0px #000000; }
+    .sticker-rotate-left { transform: rotate(-1.5deg); }
+    .sticker-rotate-right { transform: rotate(1.5deg); }
+  </style>
+</head>
+<body class="flex min-h-screen">
+
+  <!-- Sidebar Layout -->
+  <aside class="w-64 bg-surface-container border-r-4 border-black p-4 flex flex-col justify-between shrink-0 h-screen sticky top-0 z-30">
+    <div class="space-y-6">
+      <div class="space-y-2">
+        <h1 class="font-display text-4xl text-primary tracking-tighter uppercase leading-none">ANKANY</h1>
+        <p class="text-xs font-bold text-stone-500 uppercase tracking-widest leading-none">Université de Madagascar</p>
+        <div class="mt-4" id="role-badge-container"></div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="flex flex-col gap-2 mt-8">
+        <a href="dashboard.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Fandraisana</span>
+        </a>
+        <a href="find_rooms.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all bg-primary-container text-black border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="door-open" class="w-4 h-4"></i>
+          <span>Efitra</span>
+        </a>
+        <a href="weekly_schedule.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          <span>Fandaharam-potoana</span>
+        </a>
+        <a id="requests-nav" href="my_requests.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>Fangatahako</span>
+        </a>
+        <a id="admin-requests-nav" href="admin_requests.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Fangatahana Rehetra</span>
+        </a>
+        <a id="room-mgmt-nav" href="room_management.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Fitantanana Efitra</span>
+        </a>
+        <a id="stats-nav" href="stats_and_reports.html" class="hidden w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Antontan'isa</span>
+        </a>
+        <a href="settings.html" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span>Fikirakirana</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User Profile & Logout -->
+    <div class="border-t-4 border-black pt-4">
+      <div class="flex items-center gap-3 p-2 bg-surface-container-low border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mb-4">
+        <div class="w-10 h-10 border-2 border-black rounded-full overflow-hidden shrink-0 bg-white">
+          <img id="user-avatar" src="" alt="avatar" class="w-full h-full object-cover">
+        </div>
+        <div class="overflow-hidden">
+          <p class="font-sans font-black text-xs text-stone-500 uppercase tracking-wider leading-none">Miarahaba,</p>
+          <p id="user-name" class="font-sans font-black text-sm text-black truncate mt-1"></p>
+        </div>
+      </div>
+      <button onclick="logout()" class="w-full flex items-center justify-center gap-2 p-2 border-2 border-black font-sans font-black text-xs uppercase bg-[#ffd6d6] hover:bg-red-200 transition-all">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Booking Canvas -->
+  <main class="flex-grow p-8 space-y-6 overflow-y-auto">
+    <div class="flex items-center gap-3">
+      <a href="find_rooms.html" class="p-2 border-2 border-black bg-white hover:bg-surface-container-high transition-colors neo-shadow-sm active:translate-x-0.5 active:translate-y-0.5">
+        <i data-lucide="arrow-left" class="w-4 h-4 text-black"></i>
+      </a>
+      <span class="font-sans font-black text-xs uppercase text-stone-500">Hiverina amin'ny fitadiavana</span>
+    </div>
+
+    <!-- Empty room fallback -->
+    <div id="no-room-view" class="hidden bg-white brutalist-border p-12 neo-shadow text-center space-y-6 max-w-2xl mx-auto my-8">
+      <div class="w-20 h-20 bg-primary-container border-4 border-black flex items-center justify-center mx-auto neo-shadow-sm rotate-[-4deg]">
+        <i data-lucide="calendar" class="w-10 h-10 text-black"></i>
+      </div>
+      <h2 class="font-display text-3xl uppercase">Mbola tsy nifidy efitrano ianao</h2>
+      <p class="font-sans font-bold text-sm text-stone-500 leading-relaxed">
+        Afaka misafidy efitrano mialoha amin'ny lisitry ny efitrano ianao vao manao famandrihana feno.
+      </p>
+      <a href="find_rooms.html" class="px-6 py-3 bg-primary-container text-black border-4 border-black font-sans font-black text-sm uppercase inline-flex items-center gap-2 neo-shadow-sm">
+        <span>Hijery Efitrano</span>
+      </a>
+    </div>
+
+    <!-- Active Form View -->
+    <div id="booking-canvas" class="flex flex-col lg:flex-row gap-8">
+      <!-- Form (65%) -->
+      <div class="w-full lg:w-[65%] space-y-6">
+        <div class="bg-surface-container border-4 border-black p-6 md:p-8 neo-shadow relative">
+          <div class="absolute -top-3 right-6 bg-[#a43073] text-white font-sans font-black text-xs px-3 py-1.5 border-2 border-black sticker-rotate shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10" id="form-role-sticker">
+            MPIANATRA
+          </div>
+          <h1 class="font-display text-3xl md:text-4xl uppercase mb-6 leading-none text-black">TOKY FANOFANANA EFITRANO</h1>
+          
+          <form onsubmit="submitBooking(event)" class="space-y-6">
+            <div class="space-y-1">
+              <label class="block font-sans font-black text-sm uppercase text-black">Daty</label>
+              <input type="date" id="book-date" class="w-full bg-white brutalist-input p-3 text-sm font-sans" required value="2026-07-20">
+            </div>
+
+            <div class="space-y-2">
+              <label class="block font-sans font-black text-sm uppercase text-black">Ora (Fidio ny fotoana)</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="slots-grid">
+                <!-- Slots are loaded dynamically -->
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="block font-sans font-black text-sm uppercase text-black">Isan'olona andrasana</label>
+              <input type="number" id="book-attendance" placeholder="Ohatra: 25" class="w-full bg-white brutalist-input p-3 text-sm font-sans" required>
+              <span class="text-[11px] font-bold text-stone-500" id="capacity-limit-notice"></span>
+            </div>
+
+            <div class="space-y-1">
+              <label class="block font-sans font-black text-sm uppercase text-black">Anton'ny fanofanana / fampiasana (Motif)</label>
+              <textarea id="book-reason" placeholder="Soraty eto ny andinindininy (hetsika, taranja, fanadinana...)" rows="4" class="w-full bg-white brutalist-input p-3 text-sm font-sans resize-none" required></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button type="submit" class="w-full py-4 bg-[#2dd4bf] hover:bg-[#14b8a6] text-black border-4 border-black font-display text-xl uppercase neo-shadow hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-[4px] transition-all">
+                HAMAFISINA AVY HAVY
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Recap Sidepanel (35%) -->
+      <div class="w-full lg:w-[35%] space-y-6">
+        <div class="bg-surface-container border-4 border-black neo-shadow overflow-hidden">
+          <div class="h-48 relative border-b-4 border-black">
+            <img id="room-img" src="" alt="Room" class="w-full h-full object-cover">
+            <div id="room-name-badge" class="absolute bottom-3 left-3 bg-black text-white px-3 py-1 border-2 border-black font-sans font-black text-xs uppercase"></div>
+          </div>
+          <div class="p-4 space-y-3">
+            <h3 class="font-display text-xl uppercase leading-none" id="room-name-heading">Efitrano voafidy</h3>
+            <p id="room-desc" class="text-xs text-stone-600 font-bold leading-normal"></p>
+            <div class="flex flex-wrap gap-1.5" id="room-tags-container"></div>
+          </div>
+        </div>
+
+        <!-- Dynamic policy alert -->
+        <div id="policy-alert" class="border-4 border-black p-4 neo-shadow flex items-start gap-3"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const INITIAL_ROOMS = [
+      { id: 'amphi-techno-01', name: 'AMPHI TECHNO 01', capacity: 400, tags: ['PROJEKTORA', 'WI-FI 6', 'AC', 'SONO'], imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDF_HScpMqrp1bKNUkqBtkHDE0kSPgV0BA0OjOwHWpIu3tc0-n6aZ2cnhXXJbNz1GKPg2kytdd4e01RehPPpJxLQJLh07B-CGk9YI-_xqD6F7EC99oWldQfrZV3Vzt6Ujm6--aAFeY5611vDKJdWzfp66VQBXBwFVwZej41I87iP3tvrkaHZFqMiy1YfmPE-eYYAEwTPV5qzsMGZ6-ROYzHL6gctmyYMTFwFSlqMpCpXxxqZ3QvFHG2yg', description: 'Lecture hall rows of wooden desks and ergonomic chairs.' },
+      { id: 'labo-informatika-b', name: 'LABO INFORMATIKA B', capacity: 25, tags: ['WI-FI 6', 'SERVEUR', 'FIBER'], imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCpxteNKNvb2dA7PpOvQTXt42xsH6aXdoe3g8XGykuE8qEOyEl7w_Ky9Y2zG7okwdTKPYaIv3P6b6K6ZaZV9G9SS2sYzFHBPIfaUMFPK13eZ3miZagxwM2A1onQIIsD6Rzr8mqSgxOpX2tBnwMpqCu9C50AJUjTkxXVEod5xU4lQPvbco492HdpPwv0Cv2HeW5H7BufI0vdSbVhoglYlYLSU2-KKUR1RKVN4JVjI-Ecn_pdY7MPlsAVvQ', description: 'Specialized computer lab with high-end workstations.' },
+      { id: 'salla-seminera-04', name: 'SALLA SEMINERA 04', capacity: 15, tags: ['TABLEAU', 'PROJEKTORA'], imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD_fjUEhHNwKc03diBnMWhdOqeYGyLBXOmbcuVP9Fi89gPbo0on48235mEH2JijX_P3u5oPmYCwDtp8LBp9H1n6zNNc-MJSJEBXrA9avwO4zkmlwOYeZ4yk_UZJvDNod-Q98zhmgj2E2MJwnPUJYFBSU3UzmgOP8hQ25g9n_UAlTfz4VkMSUosoRoorcic7x4poLu19jDu5IPinoCzjn2sOzOU2Jx9xe0z0hBqkShfv6vhagq6Gfosy4Q', description: 'Intimate seminar room with a large conference table.' },
+      { id: 'efitra-a102', name: 'Efitrano A102', capacity: 40, tags: ['SOLAITRA', 'MIKRÔ'], imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCuAnpJ7PWbJRFVXpHvpXmL0DuiFd1-iwwZ9A9NFJkQw0NIC2FN5WSPneVdNe2j693j2ZDnxrOMNrtB8u1TGXPtWXyO_fyZyPYA6XyuxIIwzb_8-WC8lJcbkyJJalsibZrU5XFy1MKjVgXq10KMrl586znQvrPwFla2E9y6qtwLSu11iaRwIua3Bmf4CZJ4Sa4gk4oErwtYqp0N7J6m1a3WEK9xaUSEOZ4AMufmmwq-KPA9fkLef_Oj44idkUYEPPInEflVBNZG9QMX', description: 'Bright classroom with high-contrast yellow and white walls.' },
+      { id: 'amphitheatre-b', name: 'Amphithéâtre B', capacity: 120, tags: ['SOLAITRA', 'MIKRÔ', 'KLIMA'], imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAeNTPFaHoCA-Jn80KpxppqTAagvEwlXJTwq0aaYxn_ubi8YSCJIW-Vj2bhxl2x7q_YP6w1ntQRcO9FN3aUVsK7qMh-xkpI8ZjFMkum-ebPa_Z2UDN6rC5DYgDXeKTJMsbbkdO1E1hwGUP6gpGPbCXHHyOsWLxlv4LZt2ULLn2h8WQsD6rt8sa8rq_XpjBS8_RSjxX1wxF_nID2MbCoI0vVKbD8aNIq7iiUEeqjiCLdCJ0Dn-XXzIFhKtFfDY6lYU721rSwc_835vOP', description: 'Auditorium style lecture hall with vibrant teal seating.' },
+      { id: 'efitra-labo-2', name: 'Efitra Labo 2', capacity: 15, tags: ['SOLAITRA'], imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD-1Hp58y-Y3-PQSRNbmUKpFzGX-7Q61GKwpQbF_d8jHPMuIkYMSsxulMxqGJO_KEB4CXsYebxzkZ50NAH1e9sHGzvPMCYCzaj15fh7FCoGvwgLwOS7z9Vb45ymIoecxeaU6aCTOZQKnsDp8ZSRRqSofuKR62zIF9t1eqdA9QGeis0BU9iAATtM3pyrFe5hifBHnWxSyX_CPHklM9UFOw7RHItAN-xyBLRv_iBSMhdMEzXM4jlcHGDMNY5Y50HVBtiKYgOebiRWXXkv', description: 'Small seminar/lab room with a bold fuchsia accent wall.' }
+    ];
+
+    const TIME_SLOTS = [
+      '08:00 - 10:00',
+      '10:00 - 12:00',
+      '12:00 - 14:00',
+      '14:00 - 16:00',
+      '16:00 - 18:00'
+    ];
+
+    // Load user profile
+    const userStr = localStorage.getItem('ankany_user');
+    if (!userStr) window.location.href = 'login.html';
+    const currentUser = JSON.parse(userStr);
+    document.getElementById('user-name').innerText = currentUser.name;
+    document.getElementById('user-avatar').src = currentUser.avatarUrl;
+
+    // Load Selected Room ID
+    const selectedRoomId = localStorage.getItem('booking_selected_room');
+    const selectedRoom = INITIAL_ROOMS.find(r => r.id === selectedRoomId);
+
+    if (!selectedRoom) {
+      document.getElementById('booking-canvas').classList.add('hidden');
+      document.getElementById('no-room-view').classList.remove('hidden');
+    } else {
+      // Setup room metrics
+      document.getElementById('room-img').src = selectedRoom.imageUrl;
+      document.getElementById('room-name-badge').innerText = selectedRoom.name;
+      document.getElementById('room-name-heading').innerText = `Efitrano: ${selectedRoom.name}`;
+      document.getElementById('room-desc').innerText = selectedRoom.description;
+      document.getElementById('capacity-limit-notice').innerText = `* Ny fetran'ity efitrano ity dia mahazaka farafahakeliny ${selectedRoom.capacity} mpianatra.`;
+
+      // Tags layout
+      const tagsContainer = document.getElementById('room-tags-container');
+      selectedRoom.tags.forEach(tag => {
+        tagsContainer.innerHTML += `<span class="bg-surface-container-high px-2 py-0.5 border-2 border-black font-sans font-black text-[10px] uppercase">${tag}</span>`;
+      });
+
+      // Role policies display
+      const policyBox = document.getElementById('policy-alert');
+      const formSticker = document.getElementById('form-role-sticker');
+      if (currentUser.role === 'teacher') {
+        formSticker.innerText = 'MPAMPIANATRA';
+        formSticker.className = "absolute -top-3 right-6 bg-[#a43073] text-white font-sans font-black text-xs px-3 py-1.5 border-2 border-black sticker-rotate shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10";
+        policyBox.className = "border-4 border-black p-4 neo-shadow flex items-start gap-3 bg-[#ffe24c]";
+        policyBox.innerHTML = `
+          <div class="bg-black text-[#ffe24c] p-1.5 shrink-0"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+          <div>
+            <p class="font-sans font-black text-xs uppercase leading-tight">Tsy mila ankatoavana — mivantana ny fanamafisana</p>
+            <p class="text-[10px] font-bold mt-1 text-stone-700 leading-relaxed">Satria mpampianatra ianao, ho voatokana ho anao avy hatrany ny efitrano rehefa voasoratra.</p>
+          </div>
+        `;
+      } else {
+        formSticker.innerText = 'MPIANATRA';
+        formSticker.className = "absolute -top-3 right-6 bg-[#fd933d] text-white font-sans font-black text-xs px-3 py-1.5 border-2 border-black sticker-rotate shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10";
+        policyBox.className = "border-4 border-black p-4 neo-shadow flex items-start gap-3 bg-[#fd933d] text-white";
+        policyBox.innerHTML = `
+          <div class="bg-white text-[#fd933d] p-1.5 border-2 border-black shrink-0"><i data-lucide="lock" class="w-6 h-6"></i></div>
+          <div>
+            <p class="font-sans font-black text-xs uppercase leading-tight">Mila fankatoavana (Validation requise)</p>
+            <p class="text-[10px] font-bold mt-1 text-white leading-relaxed opacity-90">Ho voaray ho famandrihana miandry ity. Hijery sy hanamarina ny antony ny tompon'andraikitra.</p>
+          </div>
+        `;
+      }
+
+      // Sidebar indicators layout
+      const badgeContainer = document.getElementById('role-badge-container');
+      if (currentUser.role === 'admin') {
+        badgeContainer.innerHTML = `<div class="bg-primary-container text-black font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">DEPÔLEMANTAN'NY LOJISTIKA</div>`;
+        document.getElementById('admin-requests-nav').classList.remove('hidden');
+        document.getElementById('room-mgmt-nav').classList.remove('hidden');
+        document.getElementById('stats-nav').classList.remove('hidden');
+        document.getElementById('requests-nav').classList.add('hidden');
+      } else {
+        let roleLabel = currentUser.role === 'teacher' ? 'MPAMPIANATRA' : 'MPIANATRA PORTAL';
+        let badgeColor = currentUser.role === 'teacher' ? 'bg-[#a43073] text-white' : 'bg-[#fd933d] text-white';
+        badgeContainer.innerHTML = `<div class="${badgeColor} font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">${roleLabel}</div>`;
+      }
+
+      // Slot list generator
+      let selectedSlot = '08:00 - 10:00';
+      function renderSlots() {
+        const grid = document.getElementById('slots-grid');
+        grid.innerHTML = '';
+        TIME_SLOTS.forEach(slot => {
+          const isSelected = selectedSlot === slot;
+          grid.innerHTML += `
+            <button type="button" onclick="selectSlot('${slot}')" class="p-3 font-sans font-black text-xs uppercase border-2 border-black transition-all text-center ${
+              isSelected 
+                ? 'bg-black text-white shadow-none translate-x-[2px] translate-y-[2px]' 
+                : 'bg-white text-black hover:bg-surface-container-high shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]'
+            }">
+              ${slot}
+            </button>
+          `;
+        });
+      }
+
+      window.selectSlot = function(slot) {
+        selectedSlot = slot;
+        renderSlots();
+      };
+
+      // Form submission
+      window.submitBooking = function(e) {
+        e.preventDefault();
+        const dateVal = document.getElementById('book-date').value;
+        const attendanceVal = document.getElementById('book-attendance').value;
+        const reasonVal = document.getElementById('book-reason').value;
+
+        if (parseInt(attendanceVal) > selectedRoom.capacity) {
+          alert(`Miala tsiny, mihoatra ny fetran'ny efitrano ny isan'olona voasoratra (${selectedRoom.capacity} farafahakeliny).`);
+          return;
+        }
+
+        // Retrieve existing local bookings
+        let savedBookings = JSON.parse(localStorage.getItem('ankany_bookings') || '[]');
+        const newBooking = {
+          id: 'booking-' + Date.now(),
+          roomId: selectedRoom.id,
+          roomName: selectedRoom.name,
+          date: dateVal,
+          timeSlot: selectedSlot,
+          requesterName: currentUser.name,
+          requesterRole: currentUser.role,
+          reason: reasonVal,
+          status: currentUser.role === 'teacher' ? 'approved' : 'pending'
+        };
+
+        savedBookings.push(newBooking);
+        localStorage.setItem('ankany_bookings', JSON.stringify(savedBookings));
+
+        alert(
+          currentUser.role === 'teacher'
+            ? 'Tafiditra soa aman-tsara! Nankatoavina mivantana ny fangatahanao.'
+            : 'Voaray ny fangatahanao! Miandry fankatoavana avy amin\'ny fitantanana.'
+        );
+
+        window.location.href = currentUser.role === 'admin' ? 'admin_requests.html' : 'my_requests.html';
+      };
+
+      renderSlots();
+    }
+
+    function logout() {
+      localStorage.removeItem('ankany_user');
+      window.location.href = 'login.html';
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

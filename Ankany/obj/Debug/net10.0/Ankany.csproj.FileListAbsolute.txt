@@ -474,8 +474,6 @@
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/jsmodules/jsmodules.build.manifest.json
-/home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/scopedcss/Components/Layout/MainLayout.razor.rz.scp.css
-/home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/scopedcss/Components/Layout/NavMenu.razor.rz.scp.css
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/scopedcss/Components/Layout/ReconnectModal.razor.rz.scp.css
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/scopedcss/bundle/Ankany.styles.css
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/scopedcss/projectbundle/Ankany.bundle.scp.css
@@ -528,8 +526,6 @@
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/compressed/at8pk6aej7-{0}-6kxqnuzan1-6kxqnuzan1.gz
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/compressed/c51gae11kz-{0}-ej96puwv3k-ej96puwv3k.gz
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/compressed/457w9znaz2-{0}-cj5793hgrt-cj5793hgrt.gz
-/home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/compressed/yzpmskl4v9-{0}-hmugcb2480-hmugcb2480.gz
-/home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/compressed/og5pwnkly4-{0}-hmugcb2480-hmugcb2480.gz
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/staticwebassets.build.json
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/staticwebassets.build.json.cache
 /home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/staticwebassets.development.json
@@ -546,3 +542,5 @@
 /home/gilbert/coding/projet/Ankany/Ankany/bin/Debug/net10.0/MailKit.dll
 /home/gilbert/coding/projet/Ankany/Ankany/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /home/gilbert/coding/projet/Ankany/Ankany/bin/Debug/net10.0/MimeKit.dll
+/home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/compressed/yzpmskl4v9-{0}-3cy6y4u16u-3cy6y4u16u.gz
+/home/gilbert/coding/projet/Ankany/Ankany/obj/Debug/net10.0/compressed/og5pwnkly4-{0}-3cy6y4u16u-3cy6y4u16u.gz
