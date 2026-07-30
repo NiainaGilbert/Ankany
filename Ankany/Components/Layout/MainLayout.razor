@@ -1,23 +1,87 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
+@inject NavigationManager NavigationManager
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
+<div class="flex w-full min-h-screen">
+  <!-- Sidebar Layout -->
+  <aside class="w-64 bg-surface-container border-r-4 border-black p-4 flex flex-col justify-between shrink-0 h-screen sticky top-0 z-30">
+    <div class="space-y-6">
+      <div class="space-y-2">
+        <h1 class="font-display text-4xl text-primary tracking-tighter uppercase leading-none">ANKANY</h1>
+        <p class="text-xs font-bold text-stone-500 uppercase tracking-widest leading-none">Université de Madagascar</p>
+        
+        <div class="mt-4" id="role-badge-container">
+          <div class="bg-primary-container text-black font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            PORTAL
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="flex flex-col gap-2 mt-8">
+        <NavLink href="dashboard" Match="NavLinkMatch.All" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1 hover:-rotate-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Fandraisana</span>
+        </NavLink>
+        <NavLink href="find-rooms" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="door-open" class="w-4 h-4"></i>
+          <span>Efitra</span>
+        </NavLink>
+        <NavLink href="schedule" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          <span>Fandaharam-potoana</span>
+        </NavLink>
+        <NavLink href="my-requests" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>Fangatahako</span>
+        </NavLink>
+        <NavLink href="admin-requests" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Fangatahana Rehetra</span>
+        </NavLink>
+        <NavLink href="room-management" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Fitantanana Efitra</span>
+        </NavLink>
+        <NavLink href="stats" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Antontan'isa</span>
+        </NavLink>
+      </nav>
     </div>
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+    <!-- User Profile & Logout -->
+    <div class="border-t-4 border-black pt-4">
+      <div class="flex items-center gap-3 p-2 bg-surface-container-low border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mb-4">
+        <div class="w-10 h-10 border-2 border-black rounded-full overflow-hidden shrink-0 bg-white">
+          <!-- Placeholder avatar -->
         </div>
+        <div class="overflow-hidden">
+          <p class="font-sans font-black text-xs text-stone-500 uppercase tracking-wider leading-none">Miarahaba,</p>
+          <p class="font-sans font-black text-sm text-black truncate mt-1">User</p>
+        </div>
+      </div>
+      <button @onclick="Logout" class="w-full flex items-center justify-center gap-2 p-2 border-2 border-black font-sans font-black text-xs uppercase bg-[#ffd6d6] hover:bg-red-200 transition-all">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
 
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
+  <!-- Main Content Stage -->
+  <main class="flex-1 p-8 space-y-8 overflow-y-auto w-full">
+    @Body
+  </main>
 </div>
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
 </div>
+
+@code {
+    private void Logout()
+    {
+        NavigationManager.NavigateTo("/login", true);
+    }
+}

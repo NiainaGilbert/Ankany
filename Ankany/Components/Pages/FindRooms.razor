@@ -1,0 +1,172 @@
+@page "/find-rooms"
+@rendermode InteractiveServer
+@using Ankany.Application.Services.Interfaces
+@using Ankany.Shared.Models.Dtos.Salles
+@inject ISalleService SalleService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Hitady Efitrano - Ankany</PageTitle>
+
+<div class="flex-grow flex flex-col lg:flex-row gap-8">
+  <!-- Left Filter Panel (25%) -->
+  <section class="w-full lg:w-1/4 shrink-0">
+    <div class="bg-surface-container border-4 border-black p-5 neo-shadow sticky top-[40px] space-y-6">
+      <div class="flex items-center gap-2 border-b-4 border-black pb-2">
+        <i data-lucide="filter" class="w-5 h-5"></i>
+        <h2 class="font-display text-2xl uppercase">SIVANA (Filtres)</h2>
+      </div>
+
+      <EditForm Model="this" class="space-y-4">
+        <div class="space-y-1">
+          <label class="block font-sans font-black text-xs uppercase text-stone-600">Hikaroka...</label>
+          <InputText @bind-Value="searchQuery" @bind-Value:after="FilterRooms" placeholder="Ohatra: Amphi..." class="w-full bg-white brutalist-border p-2 text-sm focus:outline-none focus:ring-4 focus:ring-primary-container" />
+        </div>
+
+        <div class="space-y-1">
+          <label class="block font-sans font-black text-xs uppercase text-stone-600">Daty</label>
+          <InputDate @bind-Value="searchDate" class="w-full bg-white brutalist-border p-2 text-sm font-sans focus:outline-none focus:ring-4 focus:ring-primary-container" />
+        </div>
+
+        <div class="space-y-1">
+          <label class="block font-sans font-black text-xs uppercase text-stone-600">Isan'olona farafahakeliny</label>
+          <InputNumber @bind-Value="minCapacity" @bind-Value:after="FilterRooms" placeholder="Ohatra: 25" class="w-full bg-white brutalist-border p-2 text-sm focus:outline-none focus:ring-4 focus:ring-primary-container" />
+        </div>
+
+        <!-- Equipment checkboxes -->
+        <div class="pt-2 border-t-2 border-dashed border-stone-300 space-y-3">
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <InputCheckbox @bind-Value="checkWhiteboard" @bind-Value:after="FilterRooms" class="w-5 h-5 border-2 border-black rounded-none checked:bg-primary-container text-black cursor-pointer" />
+            <span class="font-sans font-bold text-sm uppercase group-hover:translate-x-1 transition-transform">Solaitra / Projektora</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <InputCheckbox @bind-Value="checkMicrophone" @bind-Value:after="FilterRooms" class="w-5 h-5 border-2 border-black rounded-none checked:bg-primary-container text-black cursor-pointer" />
+            <span class="font-sans font-bold text-sm uppercase group-hover:translate-x-1 transition-transform">Mikrô / Sono</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <InputCheckbox @bind-Value="checkAc" @bind-Value:after="FilterRooms" class="w-5 h-5 border-2 border-black rounded-none checked:bg-primary-container text-black cursor-pointer" />
+            <span class="font-sans font-bold text-sm uppercase group-hover:translate-x-1 transition-transform">Klima (AC)</span>
+          </label>
+        </div>
+
+        <div class="pt-4">
+          <button type="button" @onclick="ResetFilters" class="w-full py-2.5 bg-white text-black border-4 border-black font-sans font-black text-xs uppercase neo-shadow-sm hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>Hamafa ny sivana</span>
+          </button>
+        </div>
+      </EditForm>
+    </div>
+  </section>
+
+  <!-- Right Rooms Panel (75%) -->
+  <section class="flex-1 space-y-6">
+    <header class="border-b-4 border-black pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-display text-4xl uppercase tracking-tight text-primary">MITADY EFITRANO</h1>
+        <h3 class="font-sans font-black text-sm text-stone-500 uppercase tracking-wider">Mifidiana izay efitrano mifanaraka amin'ny hetsika kasainao</h3>
+      </div>
+      <div class="bg-primary-container px-4 py-2 border-2 border-black sticker-rotate-right shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center gap-2">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span class="font-sans font-black text-xs uppercase">@filteredRooms.Count Efitrano Hita</span>
+      </div>
+    </header>
+
+    <!-- Rooms Grid Container -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      @if (filteredRooms == null)
+      {
+          <p>Loading...</p>
+      }
+      else
+      {
+          @foreach (var room in filteredRooms)
+          {
+              var hasSolaitra = room.Equipements.Any(e => e.Nom.Contains("Solaitra", StringComparison.OrdinalIgnoreCase) || e.Nom.Contains("Proj", StringComparison.OrdinalIgnoreCase));
+              var hasMicro = room.Equipements.Any(e => e.Nom.Contains("Micro", StringComparison.OrdinalIgnoreCase) || e.Nom.Contains("Sono", StringComparison.OrdinalIgnoreCase));
+              var hasAc = room.Equipements.Any(e => e.Nom.Contains("AC", StringComparison.OrdinalIgnoreCase) || e.Nom.Contains("Klima", StringComparison.OrdinalIgnoreCase));
+              // Use default image if none available
+              var imageUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuDF_HScpMqrp1bKNUkqBtkHDE0kSPgV0BA0OjOwHWpIu3tc0-n6aZ2cnhXXJbNz1GKPg2kytdd4e01RehPPpJxLQJLh07B-CGk9YI-_xqD6F7EC99oWldQfrZV3Vzt6Ujm6--aAFeY5611vDKJdWzfp66VQBXBwFVwZej41I87iP3tvrkaHZFqMiy1YfmPE-eYYAEwTPV5qzsMGZ6-ROYzHL6gctmyYMTFwFSlqMpCpXxxqZ3QvFHG2yg";
+
+              <div class="bg-white border-4 border-black neo-shadow flex flex-col group overflow-hidden hover:-translate-y-1.5 transition-transform duration-200">
+                <div class="h-48 overflow-hidden border-b-4 border-black relative bg-stone-100 shrink-0">
+                  <img src="@imageUrl" alt="@room.Nom" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  <div class="absolute top-3 right-3 bg-primary-container px-3 py-1 border-2 border-black font-sans font-black text-xs uppercase sticker-rotate-right shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    @room.Capacite Olona
+                  </div>
+                </div>
+                <div class="p-4 flex-1 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <h4 class="font-display text-xl text-black leading-none uppercase">@room.Nom</h4>
+                    <p class="text-xs text-stone-600 font-bold leading-relaxed line-clamp-2 h-8">@room.Batiment</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="text-[10px] px-2 py-0.5 border-2 border-black font-sans font-black uppercase @(hasSolaitra ? "bg-emerald-200" : "bg-stone-200 opacity-60 line-through")">Solaitra</span>
+                      <span class="text-[10px] px-2 py-0.5 border-2 border-black font-sans font-black uppercase @(hasMicro ? "bg-[#ffafd3]" : "bg-stone-200 opacity-60 line-through")">Mikrô</span>
+                      <span class="text-[10px] px-2 py-0.5 border-2 border-black font-sans font-black uppercase @(hasAc ? "bg-[#ffdcc5]" : "bg-stone-200 opacity-60 line-through")">Klima</span>
+                    </div>
+                  </div>
+                  <div class="pt-4 mt-auto">
+                    <button @onclick="() => BookRoom(room.Id)" class="w-full py-2 bg-[#00e676] hover:bg-emerald-400 text-black border-4 border-black font-sans font-black text-xs uppercase neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2">
+                      <i data-lucide="video" class="w-4 h-4"></i>
+                      <span>HOFANANA</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+          }
+      }
+    </div>
+  </section>
+</div>
+
+@code {
+    private List<SalleDto> allRooms = new();
+    private List<SalleDto> filteredRooms = new();
+
+    private string searchQuery = "";
+    private DateTime? searchDate = DateTime.Today;
+    private int? minCapacity;
+    private bool checkWhiteboard;
+    private bool checkMicrophone;
+    private bool checkAc;
+
+    protected override async Task OnInitializedAsync()
+    {
+        allRooms = await SalleService.GetAllAsync();
+        filteredRooms = new List<SalleDto>(allRooms);
+    }
+
+    private void FilterRooms()
+    {
+        filteredRooms = allRooms.Where(room => 
+        {
+            if (!string.IsNullOrWhiteSpace(searchQuery) && !room.Nom.Contains(searchQuery, StringComparison.OrdinalIgnoreCase) && !room.Batiment.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)) return false;
+            if (minCapacity.HasValue && room.Capacite < minCapacity.Value) return false;
+            
+            var hasSolaitra = room.Equipements.Any(e => e.Nom.Contains("Solaitra", StringComparison.OrdinalIgnoreCase) || e.Nom.Contains("Proj", StringComparison.OrdinalIgnoreCase));
+            var hasMicro = room.Equipements.Any(e => e.Nom.Contains("Micro", StringComparison.OrdinalIgnoreCase) || e.Nom.Contains("Sono", StringComparison.OrdinalIgnoreCase));
+            var hasAc = room.Equipements.Any(e => e.Nom.Contains("AC", StringComparison.OrdinalIgnoreCase) || e.Nom.Contains("Klima", StringComparison.OrdinalIgnoreCase));
+
+            if (checkWhiteboard && !hasSolaitra) return false;
+            if (checkMicrophone && !hasMicro) return false;
+            if (checkAc && !hasAc) return false;
+
+            return true;
+        }).ToList();
+    }
+
+    private void ResetFilters()
+    {
+        searchQuery = "";
+        searchDate = DateTime.Today;
+        minCapacity = null;
+        checkWhiteboard = false;
+        checkMicrophone = false;
+        checkAc = false;
+        FilterRooms();
+    }
+
+    private void BookRoom(int roomId)
+    {
+        NavigationManager.NavigateTo($"/book-room/{roomId}");
+    }
+}

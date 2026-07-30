@@ -1,0 +1,152 @@
+@page "/schedule"
+@rendermode InteractiveServer
+@using Ankany.Application.Services.Interfaces
+@using Ankany.Shared.Models.Dtos.Salles
+@using Ankany.Shared.Models.Dtos.Reservations
+@inject ISalleService SalleService
+@inject IReservationService ReservationService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Fandaharam-potoana - Ankany</PageTitle>
+
+<div class="flex-grow flex flex-col space-y-6">
+  <!-- Week selection bar -->
+  <section class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex items-center gap-3 bg-white border-4 border-black p-3 neo-shadow">
+      <button class="p-1 hover:bg-stone-100"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+      <span class="font-display text-lg md:text-xl px-4 tracking-tight">HERINANDRO @DateTime.Today.ToString("dd MMMM yyyy")</span>
+      <button class="p-1 hover:bg-stone-100"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+    </div>
+
+    <div class="flex gap-3">
+      <button class="bg-surface-container-high border-4 border-black px-6 py-2 font-sans font-black text-xs uppercase neo-shadow-sm hover:translate-y-[-2px] transition-all">ANKEHITRINY</button>
+      <a href="/find-rooms" class="bg-primary-container border-4 border-black px-6 py-2 text-black font-sans font-black text-xs uppercase neo-shadow-sm hover:translate-y-[-2px] transition-all">HANAOVANA FIVORIANA</a>
+    </div>
+  </section>
+
+  <!-- Filters and Color Legend -->
+  <section class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b-2 border-dashed border-black pb-4">
+    <div>
+      <select @bind="selectedCategory" class="appearance-none bg-white border-4 border-black pl-4 pr-10 py-2.5 font-sans font-black text-xs uppercase tracking-wider neo-shadow-sm focus:outline-none">
+        <option value="all">Efitrano rehetra</option>
+        <option value="amphi">Amphi</option>
+        <option value="salla">Salla de cours</option>
+        <option value="labo">Laboratoire</option>
+      </select>
+    </div>
+
+    <!-- Colors Legend -->
+    <div class="flex flex-wrap gap-2">
+      <div class="bg-[#a7f3d0] border-2 border-black px-3 py-1 font-sans font-black text-[10px] uppercase sticker-rotate-left">VOAEKENA (Approuvé)</div>
+      <div class="bg-[#fde047] border-2 border-black px-3 py-1 font-sans font-black text-[10px] uppercase rotate-1">MIANDRY (En attente)</div>
+      <div class="bg-[#93c5fd] border-2 border-black px-3 py-1 font-sans font-black text-[10px] uppercase sticker-rotate-right">BLOKY (Unavailable)</div>
+      <div class="hatched-bg border-2 border-black px-3 py-1 font-sans font-black text-[10px] uppercase rotate-1">MALALAKA (Disponible)</div>
+    </div>
+  </section>
+
+  <!-- Calendar Table Container -->
+  <div class="border-4 border-black neo-shadow overflow-x-auto bg-white">
+    <table class="w-full border-collapse min-w-[1000px]">
+      <thead>
+        <tr class="border-b-4 border-black">
+          <th class="sticky left-0 z-20 bg-surface-container-high border-r-4 border-black p-4 text-left w-60 shrink-0">
+            <span class="font-display text-sm uppercase tracking-wider text-black">Efitrano / Ora</span>
+          </th>
+          @foreach (var slot in timeSlots)
+          {
+              <th class="border-r-4 border-black p-2 bg-stone-100 font-sans font-black text-xs text-center w-36">@slot</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (rooms != null)
+        {
+            @foreach (var room in FilteredRooms)
+            {
+                <tr class="border-b-4 border-black hover:bg-stone-50 transition-colors">
+                  <td class="sticky left-0 z-10 bg-white border-r-4 border-black p-4 shrink-0">
+                    <div class="flex flex-col gap-1">
+                      <span class="font-sans font-black text-base text-black uppercase leading-tight">@room.Nom</span>
+                      <span class="bg-black text-white text-[10px] font-sans font-black px-2 py-0.5 self-start tracking-wide uppercase">@room.Capacite mpianatra</span>
+                    </div>
+                  </td>
+                  @foreach (var slot in timeSlots)
+                  {
+                      var match = GetBookingForRoomAndSlot(room.Id, slot);
+                      if (match != null && !match.Statut.Equals("rejetee", StringComparison.OrdinalIgnoreCase))
+                      {
+                          var bgClass = match.Statut.ToLower() == "en attente" ? "bg-[#fde047]" : 
+                                        match.Statut.ToLower() == "indisponible" ? "bg-[#93c5fd]" : "bg-[#a7f3d0]";
+
+                          <td class="border-r-4 border-black p-1.5 h-20 min-w-[150px] text-center relative">
+                            <div class="@bgClass border-2 border-black p-2 h-full flex flex-col justify-center items-center text-center rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+                              <span class="font-sans font-black text-[10px] uppercase leading-tight line-clamp-2">@match.Motif</span>
+                              <span class="text-[8px] font-bold opacity-75 mt-0.5 uppercase">@match.DemandeurEmail</span>
+                            </div>
+                          </td>
+                      }
+                      else
+                      {
+                          <td class="border-r-4 border-black hatched-bg relative h-20 min-w-[150px] hover:bg-stone-100 group">
+                            <button @onclick="() => BookRoom(room.Id)" class="absolute inset-0 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity bg-black/10 backdrop-blur-[1px] cursor-pointer">
+                              <span class="bg-primary-container border-2 border-black px-2 py-1 font-sans font-black text-[10px] uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">HOFANANA</span>
+                            </button>
+                          </td>
+                      }
+                  }
+                </tr>
+            }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@code {
+    private List<SalleDto> rooms = new();
+    private List<ReservationDto> allBookings = new();
+    private string selectedCategory = "all";
+
+    private string[] timeSlots = new[]
+    {
+        "08:00 - 10:00",
+        "10:00 - 12:00",
+        "12:00 - 14:00",
+        "14:00 - 16:00",
+        "16:00 - 18:00"
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        rooms = await SalleService.GetAllAsync();
+        
+        var approved = await ReservationService.GetByStatutAsync("approuvee");
+        var pending = await ReservationService.GetPendingAsync();
+        
+        if (approved?.Data != null) allBookings.AddRange(approved.Data);
+        if (pending?.Data != null) allBookings.AddRange(pending.Data);
+    }
+
+    private IEnumerable<SalleDto> FilteredRooms => selectedCategory switch
+    {
+        "amphi" => rooms.Where(r => r.Nom.Contains("Amphi", StringComparison.OrdinalIgnoreCase)),
+        "salla" => rooms.Where(r => r.Nom.Contains("Salle", StringComparison.OrdinalIgnoreCase) || r.Nom.Contains("Efitra", StringComparison.OrdinalIgnoreCase)),
+        "labo" => rooms.Where(r => r.Nom.Contains("Lab", StringComparison.OrdinalIgnoreCase)),
+        _ => rooms
+    };
+
+    private ReservationDto? GetBookingForRoomAndSlot(int roomId, string slot)
+    {
+        int startHour = int.Parse(slot.Substring(0, 2));
+        
+        return allBookings.FirstOrDefault(b => 
+            b.SalleId == roomId && 
+            b.Periode.Date == DateTime.Today && 
+            b.Periode.Hour == startHour);
+    }
+
+    private void BookRoom(int roomId)
+    {
+        NavigationManager.NavigateTo($"/book-room/{roomId}");
+    }
+}
