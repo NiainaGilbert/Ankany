@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Ankany.Infrastructure.Persistence.Seed;
 using Ankany.Application.Common;
-using Ankany.Components;
 using Ankany.Application.Services.Interfaces;
 using Ankany.Infrastructure.Email;
 using Ankany.Infrastructure.Identity;
@@ -67,10 +66,11 @@ public partial class Program
         builder.Services.AddScoped<IJwtTokenGeneratorService, JwtTokenGenerator>();
         builder.Services.AddScoped<IIdentityService, IdentityService>();
 
-        // --- Services Blazor / API existants ---
+        // --- Services API existants ---
         builder.Services.AddControllers();
-        builder.Services.AddRazorComponents()
-            .AddInteractiveWebAssemblyComponents();
+        builder.Services.AddAntiforgery(options => {
+            options.HeaderName = "X-XSRF-TOKEN";
+        });
 
 
         // --- Services Mail ---
@@ -97,23 +97,22 @@ public partial class Program
 
         app.UseAntiforgery();
         app.UseHttpsRedirection();
+        app.UseBlazorFrameworkFiles();
         app.UseStaticFiles();
+        app.UseRouting();
 
         app.UseAuthentication();
         app.UseAuthorization();
 
         app.MapControllers();
-        app.MapRazorComponents<App>()
-            .AddInteractiveWebAssemblyRenderMode();
+        app.MapFallbackToFile("index.html");
 
-
-        //Role seeding
+        // Role seeding
         using (var scope = app.Services.CreateScope())
         {
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<ApplicationRole>>();
             await RoleSeeder.SeedRolesAsync(roleManager);
         }
-
 
         app.Run();
     }

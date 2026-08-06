@@ -1,0 +1,145 @@
+@page "/dashboard"
+@using Ankany.Application.Services.Interfaces
+@inject ISalleService SalleService
+@inject IReservationService ReservationService
+@inject IStatsService StatsService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Dashboard - Ankany</PageTitle>
+
+<!-- Welcome Banner -->
+<div class="bg-primary-container brutalist-border p-6 md:p-8 neo-shadow relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+  <div class="space-y-3 z-10">
+    <div class="inline-block bg-[#a43073] text-white font-sans font-black text-xs px-3 py-1.5 border-2 border-black uppercase tracking-wider sticker-rotate-left">
+      DASHBOARD PORTAL
+    </div>
+    <h1 class="font-display text-4xl md:text-5xl text-black leading-none uppercase">TONGASOA AMIN'NY ANKANY</h1>
+    <p class="font-sans font-bold text-lg text-black max-w-xl">
+      Rindran-tserasera mikasika ny fitantanana sy famandrihana efitrano eto amin'ny Ankatso, Université de Madagascar.
+    </p>
+  </div>
+  <div class="shrink-0 flex gap-4 z-10" id="action-btn-container">
+    <a href="/find-rooms" class="px-6 py-3 bg-blue-600 border-4 border-black text-white font-display text-lg uppercase neo-shadow-sm hover:translate-y-[-2px] transition-all flex items-center gap-2">
+      <i data-lucide="plus" class="w-5 h-5"></i>
+      <span>Hanafatra Efitra</span>
+    </a>
+  </div>
+</div>
+
+<!-- Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+  <!-- Left Bento (8 cols) -->
+  <div class="lg:col-span-8 space-y-8">
+    <!-- Stats Bento Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="bg-white brutalist-border p-6 neo-shadow flex flex-col justify-between h-40">
+        <span class="font-sans font-black text-xs text-stone-500 uppercase tracking-wider">Efitrano Voasoratra</span>
+        <p class="font-display text-5xl text-primary">@totalSalles</p>
+        <span class="text-xs font-bold text-stone-500 italic">Sokajy samihafa (Amphi, Salla...)</span>
+      </div>
+      <div class="bg-white brutalist-border p-6 neo-shadow flex flex-col justify-between h-40">
+        <span class="font-sans font-black text-xs text-stone-500 uppercase tracking-wider">Fangatahana Miandry</span>
+        <p class="font-display text-5xl text-secondary-container">@pendingRequests</p>
+        <span class="text-xs font-bold text-stone-500 italic">Andrasana fankatoavana</span>
+      </div>
+      <div class="bg-white brutalist-border p-6 neo-shadow flex flex-col justify-between h-40">
+        <span class="font-sans font-black text-xs text-stone-500 uppercase tracking-wider">Tahan'ny Fampiasana</span>
+        <p class="font-display text-4xl text-emerald-600">@tauxOccupation%</p>
+        <span class="text-xs font-bold text-stone-500 italic">Amin'izao fotoana izao</span>
+      </div>
+    </div>
+
+    <!-- Quick Guides -->
+    <div class="bg-white brutalist-border p-6 neo-shadow space-y-4">
+      <h2 class="font-display text-2xl uppercase border-b-4 border-black pb-2">Tari-dalana haingana ho anao</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-4 bg-surface-container-low border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] flex gap-4">
+          <div class="w-10 h-10 bg-primary-container border-2 border-black shrink-0 flex items-center justify-center font-bold">1</div>
+          <div>
+            <h4 class="font-sans font-black text-sm uppercase">Mitadiava efitra mety</h4>
+            <p class="text-xs text-stone-600 mt-1">Ampiasao ny sivana mba hahitana efitrano malalaka mifanaraka amin'ny isan'ny mpianatra sy fitaovana ilaina.</p>
+          </div>
+        </div>
+        <div class="p-4 bg-surface-container-low border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] flex gap-4">
+          <div class="w-10 h-10 bg-primary-container border-2 border-black shrink-0 flex items-center justify-center font-bold">2</div>
+          <div>
+            <h4 class="font-sans font-black text-sm uppercase">Fandaharam-potoana</h4>
+            <p class="text-xs text-stone-600 mt-1">Jereo ny tabilao isan-kerinandro mba hisorohana ny fifanindrian-dalana amin'ny fampianarana hafa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direct Actions Sticker -->
+    <div class="bg-[#fde047] brutalist-border p-6 neo-shadow space-y-4 sticker-rotate-right">
+      <div class="flex justify-between items-center">
+        <h3 class="font-display text-2xl uppercase">Hetsika mivantana haingana</h3>
+        <i data-lucide="sparkles" class="w-6 h-6"></i>
+      </div>
+      <p class="font-sans font-bold text-sm">
+        Sokafy ny tabilao hikarohana na hikitikitika ny lisitra. Afaka manomboka avy hatrany amin'ny famandrihana ianao.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="/find-rooms" class="px-4 py-2 bg-white border-2 border-black text-black font-sans font-black text-xs uppercase neo-shadow-sm hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all">Tadiavo ny efitra rehetra</a>
+        <a href="/schedule" class="px-4 py-2 bg-blue-600 border-2 border-black text-white font-sans font-black text-xs uppercase neo-shadow-sm hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all">Hijery Fandaharam-potoana</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Bento (4 cols) -->
+  <div class="lg:col-span-4 space-y-8">
+    <!-- Warning card -->
+    <div class="hatched-bg brutalist-border p-6 neo-shadow text-center flex flex-col items-center">
+      <div class="w-16 h-16 bg-white border-4 border-black flex items-center justify-center mb-4 neo-shadow-sm rotate-[-2deg]">
+        <i data-lucide="alert-triangle" class="w-10 h-10 text-error"></i>
+      </div>
+      <h3 class="font-display text-2xl mb-2 uppercase">TANDREMO SY FAMPITANDREMANA</h3>
+      <p class="font-sans font-bold text-xs leading-snug text-black">
+        Aza adino ny fepetra: ny fangatahana rehetra dia tsy maintsy fenoina antsipirihany (motif). Hofaonana avokoa ny famandrihana rehefa misy fanadinana ofisialy.
+      </p>
+    </div>
+
+    <!-- Campus location card -->
+    <div class="brutalist-border neo-shadow overflow-hidden bg-white">
+      <div class="h-44 bg-surface-container relative">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDma0xJ4GU5OmR66_AZVhig_Dk9cjKLRFyACRj1uNmZBFf6ftOCIvXWYFPHbN0cmEg3xu4inBCMN-Q4Fv3yyLhqhxNiijB7v6UyaEQaJmvIj8ZjYPvVd_WvAEDGyHGDcqxaHlD4OmYeU1NVER93qY8kArxOy-xtnS-DybVsOBKq22szoSf6i52KW6A9iHrmRnRnegeKrcAx80QGZVNcLVDWyHXicdv4luuf7dyGT2RH4UVQzPnQJQiKTQ" alt="Ankatso Campus" class="w-full h-full object-cover grayscale">
+        <div class="absolute bottom-2 left-2 bg-white border-2 border-black px-2 py-0.5 font-sans font-black text-[10px]">
+          CAMPUS ANKATSO © 2026
+        </div>
+      </div>
+      <div class="p-4 space-y-2">
+        <div class="flex items-center gap-1.5 text-stone-500">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          <span class="font-sans font-black text-[10px] uppercase tracking-wider">Antananarivo, Madagascar</span>
+        </div>
+        <h4 class="font-sans font-black text-sm uppercase">Université de Madagascar</h4>
+        <p class="text-xs text-stone-600">Lafitry ny siansa, ny teknolojia ary ny fikarohana akademika ambony indrindra.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+@code {
+    private int totalSalles = 0;
+    private int pendingRequests = 0;
+    private int tauxOccupation = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var salles = await SalleService.GetAllAsync();
+            totalSalles = salles?.Count ?? 0;
+
+            var pendingResult = await ReservationService.GetPendingAsync();
+            pendingRequests = pendingResult?.Data?.Count ?? 0;
+            
+            // Dummy for now, or call StatsService if FilterDto is defined easily
+            tauxOccupation = 68; 
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading dashboard data: {ex.Message}");
+        }
+    }
+}

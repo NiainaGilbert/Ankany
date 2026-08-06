@@ -1,0 +1,112 @@
+@page "/admin-requests"
+@using Ankany.Application.Services.Interfaces
+@using Ankany.Shared.Models.Dtos.Reservations
+@inject IReservationService ReservationService
+@inject ICurrentUserService CurrentUserService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Fangatahana Rehetra - Ankany</PageTitle>
+
+<div class="flex-grow flex flex-col space-y-8">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative">
+    <div class="relative">
+      <h1 class="font-display text-4xl md:text-5xl text-black uppercase leading-none">FANGATAHANA REHETRA</h1>
+      <div class="inline-block bg-primary px-3 py-1 border-2 border-black sticker-rotate-left absolute -top-8 -right-4 md:-right-16">
+        <span class="text-white font-sans font-black text-xs tracking-wider uppercase">ADMIN PORTAL</span>
+      </div>
+      <div class="h-2 w-full bg-primary-container mt-2 border-2 border-black"></div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @if (allRequests.Count == 0)
+      {
+        <div class="col-span-full bg-white border-4 border-black p-12 neo-shadow text-center space-y-4">
+          <p class="font-display text-2xl uppercase">Tsy misy fangatahana amin'izao fotoana izao</p>
+        </div>
+      }
+      else
+      {
+          @foreach(var booking in allRequests)
+          {
+            var isApproved = booking.Statut.Equals("approuvee", StringComparison.OrdinalIgnoreCase) || booking.Statut.Equals("approved", StringComparison.OrdinalIgnoreCase);
+            var isPending = booking.Statut.Equals("en attente", StringComparison.OrdinalIgnoreCase) || booking.Statut.Equals("pending", StringComparison.OrdinalIgnoreCase);
+            var isRejected = booking.Statut.Equals("rejetee", StringComparison.OrdinalIgnoreCase) || booking.Statut.Equals("rejected", StringComparison.OrdinalIgnoreCase);
+
+            <div class="bg-white border-4 border-black neo-shadow p-5 flex flex-col gap-4 justify-between hover:-translate-y-1 transition-transform">
+              <div class="space-y-3">
+                <div class="flex justify-between items-start">
+                    @if (isApproved)
+                    {
+                        <div class="bg-emerald-200 text-stone-900 px-3 py-1 border-2 border-black font-sans font-black text-xs tracking-wider sticker-rotate-right uppercase">VOAEKENA</div>
+                    }
+                    else if (isPending)
+                    {
+                        <div class="bg-primary-container text-black px-3 py-1 border-2 border-black font-sans font-black text-xs tracking-wider sticker-rotate-left uppercase">MIANDRY</div>
+                    }
+                    else if (isRejected)
+                    {
+                        <div class="bg-red-500 text-white px-3 py-1 border-2 border-black font-sans font-black text-xs tracking-wider sticker-rotate-right uppercase">NOLAVINA</div>
+                    }
+                </div>
+                <h3 class="font-display text-2xl uppercase mt-2 leading-none border-b-2 border-black pb-1.5">@booking.SalleNom</h3>
+                <div class="flex items-center gap-1.5 text-stone-500 font-sans font-bold text-xs uppercase">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                  <span>@booking.Periode.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+                <p class="text-xs font-bold text-black mt-2">Mpandefa: @booking.DemandeurEmail</p>
+                <p class="text-xs font-bold italic text-stone-600 leading-relaxed">Motif: "@booking.Motif"</p>
+              </div>
+              <div class="pt-2 flex items-center justify-end gap-2">
+                  @if (isPending)
+                  {
+                      <button @onclick="() => ApproveBooking(booking.Id)" class="bg-[#a7f3d0] hover:bg-emerald-400 text-black px-4 py-2 font-sans font-black text-xs border-4 border-black neo-shadow-sm transition-all uppercase">
+                        HANKATOA
+                      </button>
+                      <button @onclick="() => RejectBooking(booking.Id)" class="bg-[#ffd5e5] hover:bg-[#a43073] hover:text-white px-4 py-2 font-sans font-black text-xs border-4 border-black neo-shadow-sm transition-all uppercase">
+                        HANDA
+                      </button>
+                  }
+              </div>
+            </div>
+          }
+      }
+  </div>
+</div>
+
+@code {
+    private List<ReservationDto> allRequests = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadRequests();
+    }
+
+    private async Task LoadRequests()
+    {
+        allRequests.Clear();
+        var pending = await ReservationService.GetPendingAsync();
+        var approved = await ReservationService.GetByStatutAsync("approuvee");
+        var rejected = await ReservationService.GetByStatutAsync("rejetee");
+
+        if (pending?.Data != null) allRequests.AddRange(pending.Data);
+        if (approved?.Data != null) allRequests.AddRange(approved.Data);
+        if (rejected?.Data != null) allRequests.AddRange(rejected.Data);
+        
+        allRequests = allRequests.OrderByDescending(x => x.DateCreation).ToList();
+    }
+
+    private async Task ApproveBooking(int id)
+    {
+        var adminId = CurrentUserService.UserId ?? Guid.Empty;
+        await ReservationService.ApproveAsync(id, adminId);
+        await LoadRequests();
+    }
+
+    private async Task RejectBooking(int id)
+    {
+        var adminId = CurrentUserService.UserId ?? Guid.Empty;
+        await ReservationService.RejectAsync(id, adminId, "Nolavin'ny tompon'andraikitra");
+        await LoadRequests();
+    }
+}

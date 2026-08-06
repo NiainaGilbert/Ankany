@@ -1,0 +1,178 @@
+@page "/book-room/{Id:int}"
+@using Ankany.Application.Services.Interfaces
+@using Ankany.Shared.Models.Dtos.Salles
+@using Ankany.Shared.Models.Dtos.Reservations
+@inject ISalleService SalleService
+@inject IReservationService ReservationService
+@inject ICurrentUserService CurrentUserService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Hamandrika Efitrano - Ankany</PageTitle>
+
+<div class="flex-grow flex flex-col space-y-6">
+  <div class="flex items-center gap-3">
+    <a href="/find-rooms" class="p-2 border-2 border-black bg-white hover:bg-surface-container-high transition-colors neo-shadow-sm active:translate-x-0.5 active:translate-y-0.5">
+      <i data-lucide="arrow-left" class="w-4 h-4 text-black"></i>
+    </a>
+    <span class="font-sans font-black text-xs uppercase text-stone-500">Hiverina amin'ny fitadiavana</span>
+  </div>
+
+  @if (selectedRoom == null)
+  {
+      <div id="no-room-view" class="bg-white brutalist-border p-12 neo-shadow text-center space-y-6 max-w-2xl mx-auto my-8">
+        <div class="w-20 h-20 bg-primary-container border-4 border-black flex items-center justify-center mx-auto neo-shadow-sm rotate-[-4deg]">
+          <i data-lucide="calendar" class="w-10 h-10 text-black"></i>
+        </div>
+        <h2 class="font-display text-3xl uppercase">Efitrano tsy hita</h2>
+        <a href="/find-rooms" class="px-6 py-3 bg-primary-container text-black border-4 border-black font-sans font-black text-sm uppercase inline-flex items-center gap-2 neo-shadow-sm">
+          <span>Hijery Efitrano</span>
+        </a>
+      </div>
+  }
+  else
+  {
+      <div id="booking-canvas" class="flex flex-col lg:flex-row gap-8">
+        <!-- Form (65%) -->
+        <div class="w-full lg:w-[65%] space-y-6">
+          <div class="bg-surface-container border-4 border-black p-6 md:p-8 neo-shadow relative">
+            <div class="absolute -top-3 right-6 bg-[#fd933d] text-white font-sans font-black text-xs px-3 py-1.5 border-2 border-black sticker-rotate shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10" id="form-role-sticker">
+              MPIANATRA
+            </div>
+            <h1 class="font-display text-3xl md:text-4xl uppercase mb-6 leading-none text-black">TOKY FANOFANANA EFITRANO</h1>
+            
+            <EditForm Model="createModel" OnValidSubmit="SubmitBooking" class="space-y-6">
+              
+              @if (!string.IsNullOrEmpty(errorMessage))
+              {
+                  <div class="p-3 bg-red-100 border-2 border-black text-red-950 text-xs italic font-bold">
+                      @errorMessage
+                  </div>
+              }
+
+              <div class="space-y-1">
+                <label class="block font-sans font-black text-sm uppercase text-black">Daty</label>
+                <InputDate @bind-Value="bookingDate" class="w-full bg-white brutalist-border p-3 text-sm font-sans focus:outline-none focus:ring-4 focus:ring-primary-container" required />
+              </div>
+
+              <div class="space-y-2">
+                <label class="block font-sans font-black text-sm uppercase text-black">Ora (Fidio ny fotoana)</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    @foreach(var slot in timeSlots)
+                    {
+                        var isSelected = selectedSlot == slot;
+                        <button type="button" @onclick="() => selectedSlot = slot" class="p-3 font-sans font-black text-xs uppercase border-2 border-black transition-all text-center @(isSelected ? "bg-black text-white shadow-none translate-x-[2px] translate-y-[2px]" : "bg-white text-black hover:bg-surface-container-high shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]")">
+                          @slot
+                        </button>
+                    }
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label class="block font-sans font-black text-sm uppercase text-black">Isan'olona andrasana</label>
+                <input type="number" @bind="attendance" placeholder="Ohatra: 25" class="w-full bg-white brutalist-border p-3 text-sm font-sans focus:outline-none focus:ring-4 focus:ring-primary-container" required />
+                <span class="text-[11px] font-bold text-stone-500">* Ny fetran'ity efitrano ity dia mahazaka farafahakeliny @selectedRoom.Capacite mpianatra.</span>
+              </div>
+
+              <div class="space-y-1">
+                <label class="block font-sans font-black text-sm uppercase text-black">Anton'ny fanofanana / fampiasana (Motif)</label>
+                <InputTextArea @bind-Value="createModel.Motif" placeholder="Soraty eto ny andinindininy (hetsika, taranja, fanadinana...)" rows="4" class="w-full bg-white brutalist-border p-3 text-sm font-sans resize-none focus:outline-none focus:ring-4 focus:ring-primary-container" required />
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full py-4 bg-[#2dd4bf] hover:bg-[#14b8a6] text-black border-4 border-black font-display text-xl uppercase neo-shadow hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-[4px] transition-all">
+                  HAMAFISINA AVY HAVY
+                </button>
+              </div>
+            </EditForm>
+          </div>
+        </div>
+
+        <!-- Recap Sidepanel (35%) -->
+        <div class="w-full lg:w-[35%] space-y-6">
+          <div class="bg-surface-container border-4 border-black neo-shadow overflow-hidden">
+            <div class="h-48 relative border-b-4 border-black">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF_HScpMqrp1bKNUkqBtkHDE0kSPgV0BA0OjOwHWpIu3tc0-n6aZ2cnhXXJbNz1GKPg2kytdd4e01RehPPpJxLQJLh07B-CGk9YI-_xqD6F7EC99oWldQfrZV3Vzt6Ujm6--aAFeY5611vDKJdWzfp66VQBXBwFVwZej41I87iP3tvrkaHZFqMiy1YfmPE-eYYAEwTPV5qzsMGZ6-ROYzHL6gctmyYMTFwFSlqMpCpXxxqZ3QvFHG2yg" alt="Room" class="w-full h-full object-cover">
+              <div class="absolute bottom-3 left-3 bg-black text-white px-3 py-1 border-2 border-black font-sans font-black text-xs uppercase">@selectedRoom.Nom</div>
+            </div>
+            <div class="p-4 space-y-3">
+              <h3 class="font-display text-xl uppercase leading-none">Efitrano voafidy</h3>
+              <p class="text-xs text-stone-600 font-bold leading-normal">@selectedRoom.Batiment</p>
+              <div class="flex flex-wrap gap-1.5">
+                  @foreach (var eq in selectedRoom.Equipements)
+                  {
+                      <span class="bg-surface-container-high px-2 py-0.5 border-2 border-black font-sans font-black text-[10px] uppercase">@eq.Nom</span>
+                  }
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic policy alert -->
+          <div class="border-4 border-black p-4 neo-shadow flex items-start gap-3 bg-[#fd933d] text-white">
+            <div class="bg-white text-[#fd933d] p-1.5 border-2 border-black shrink-0"><i data-lucide="lock" class="w-6 h-6"></i></div>
+            <div>
+              <p class="font-sans font-black text-xs uppercase leading-tight">Mila fankatoavana (Validation requise)</p>
+              <p class="text-[10px] font-bold mt-1 text-white leading-relaxed opacity-90">Ho voaray ho famandrihana miandry ity. Hijery sy hanamarina ny antony ny tompon'andraikitra.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private SalleDto? selectedRoom;
+    private ReservationCreateDto createModel = new();
+    
+    private DateTime bookingDate = DateTime.Today;
+    private string selectedSlot = "08:00 - 10:00";
+    private int attendance;
+    private string errorMessage = string.Empty;
+
+    private string[] timeSlots = new[]
+    {
+        "08:00 - 10:00",
+        "10:00 - 12:00",
+        "12:00 - 14:00",
+        "14:00 - 16:00",
+        "16:00 - 18:00"
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        selectedRoom = await SalleService.GetByIdAsync(Id);
+        if (selectedRoom != null)
+        {
+            createModel.SalleId = selectedRoom.Id;
+        }
+    }
+
+    private async Task SubmitBooking()
+    {
+        errorMessage = string.Empty;
+
+        if (attendance > (selectedRoom?.Capacite ?? 0))
+        {
+            errorMessage = $"Miala tsiny, mihoatra ny fetran'ny efitrano ny isan'olona voasoratra ({selectedRoom?.Capacite} farafahakeliny).";
+            return;
+        }
+
+        int startHour = int.Parse(selectedSlot.Substring(0, 2));
+        createModel.Periode = bookingDate.Date.AddHours(startHour);
+
+        var demandeurId = CurrentUserService.UserId ?? Guid.Empty;
+
+        var result = await ReservationService.CreateAsync(demandeurId, createModel);
+
+        if (result.Succeeded)
+        {
+            NavigationManager.NavigateTo("/my-requests");
+        }
+        else
+        {
+            errorMessage = result.ErrorMessage ?? "Nisy olana tsy fantatra. Andramo indray.";
+        }
+    }
+}

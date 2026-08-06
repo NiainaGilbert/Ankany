@@ -13,7 +13,7 @@
           "Ankany.Infrastructure": "1.0.0",
           "Ankany.Shared": "1.0.0",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.10",
-          "Microsoft.AspNetCore.Components.WebAssembly.Server": "10.0.8",
+          "Microsoft.AspNetCore.Components.WebAssembly.Server": "10.0.10",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.10",
           "Microsoft.EntityFrameworkCore.Design": "10.0.10",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.10",
@@ -87,25 +87,25 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Components.WebAssembly/10.0.8": {
+      "Microsoft.AspNetCore.Components.WebAssembly/10.0.10": {
         "dependencies": {
-          "Microsoft.JSInterop.WebAssembly": "10.0.8"
+          "Microsoft.JSInterop.WebAssembly": "10.0.10"
         },
         "runtime": {
           "lib/net10.0/Microsoft.AspNetCore.Components.WebAssembly.dll": {
-            "assemblyVersion": "10.0.8.0",
-            "fileVersion": "10.0.826.23019"
+            "assemblyVersion": "10.0.10.0",
+            "fileVersion": "10.0.1026.32716"
           }
         }
       },
-      "Microsoft.AspNetCore.Components.WebAssembly.Server/10.0.8": {
+      "Microsoft.AspNetCore.Components.WebAssembly.Server/10.0.10": {
         "dependencies": {
-          "Microsoft.AspNetCore.Components.WebAssembly": "10.0.8"
+          "Microsoft.AspNetCore.Components.WebAssembly": "10.0.10"
         },
         "runtime": {
           "lib/net10.0/Microsoft.AspNetCore.Components.WebAssembly.Server.dll": {
-            "assemblyVersion": "10.0.8.0",
-            "fileVersion": "10.0.826.23019"
+            "assemblyVersion": "10.0.10.0",
+            "fileVersion": "10.0.1026.32716"
           }
         }
       },
@@ -698,11 +698,11 @@
           }
         }
       },
-      "Microsoft.JSInterop.WebAssembly/10.0.8": {
+      "Microsoft.JSInterop.WebAssembly/10.0.10": {
         "runtime": {
           "lib/net10.0/Microsoft.JSInterop.WebAssembly.dll": {
-            "assemblyVersion": "10.0.8.0",
-            "fileVersion": "10.0.826.23019"
+            "assemblyVersion": "10.0.10.0",
+            "fileVersion": "10.0.1026.32716"
           }
         }
       },
@@ -1035,7 +1035,7 @@
         "dependencies": {
           "Ankany.Application": "1.0.0",
           "Ankany.Shared": "1.0.0",
-          "Microsoft.AspNetCore.Components.WebAssembly": "10.0.8"
+          "Microsoft.AspNetCore.Components.WebAssembly": "10.0.10"
         },
         "runtime": {
           "Ankany.Client.dll": {
@@ -1120,19 +1120,19 @@
       "path": "microsoft.aspnetcore.authentication.jwtbearer/10.0.10",
       "hashPath": "microsoft.aspnetcore.authentication.jwtbearer.10.0.10.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Components.WebAssembly/10.0.8": {
+    "Microsoft.AspNetCore.Components.WebAssembly/10.0.10": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-/bxlPbfqxqgWOXHab7EUblZUzoqPIF0Wa6pm6CiwVlSWERLSH9dXPgexNINbaNqEt348XM97fCv0c9r7ef2DdQ==",
-      "path": "microsoft.aspnetcore.components.webassembly/10.0.8",
-      "hashPath": "microsoft.aspnetcore.components.webassembly.10.0.8.nupkg.sha512"
+      "sha512": "sha512-0Zib7U6HmGw4Noj/+yJz1YuEJwo3XOV0iLezXDLFsrHTaC8L+KUOR/1+1tX7AAeipDG6jP3gPZOwpirk6G3LYQ==",
+      "path": "microsoft.aspnetcore.components.webassembly/10.0.10",
+      "hashPath": "microsoft.aspnetcore.components.webassembly.10.0.10.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Components.WebAssembly.Server/10.0.8": {
+    "Microsoft.AspNetCore.Components.WebAssembly.Server/10.0.10": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-T450RZXJyy8ACXjHK+MuIyvPlZvQUVnaOKm11UPMNNy2Pp3wnm+jE6O34VVBvKwaeMUKNM32Vrw1dELIsgBKRg==",
-      "path": "microsoft.aspnetcore.components.webassembly.server/10.0.8",
-      "hashPath": "microsoft.aspnetcore.components.webassembly.server.10.0.8.nupkg.sha512"
+      "sha512": "sha512-4VZTIYe3nJ3im3ILpcpPp9LJbJ43lYeDAJSQQosAogz889by8FRaMCpjo8YFeXLBFDGpNYJSBPNBYLdeq8bn1A==",
+      "path": "microsoft.aspnetcore.components.webassembly.server/10.0.10",
+      "hashPath": "microsoft.aspnetcore.components.webassembly.server.10.0.10.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.10": {
       "type": "package",
@@ -1330,12 +1330,12 @@
       "path": "microsoft.identitymodel.tokens/8.19.2",
       "hashPath": "microsoft.identitymodel.tokens.8.19.2.nupkg.sha512"
     },
-    "Microsoft.JSInterop.WebAssembly/10.0.8": {
+    "Microsoft.JSInterop.WebAssembly/10.0.10": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-sXmjUtF9Kb7heF2cDuT1X8wdJQnyXXJ5wMVN52AtBKUDOzMCfSNTCWoYb3y9LH+6YBAqci8NQkYnHAV+WHC8VA==",
-      "path": "microsoft.jsinterop.webassembly/10.0.8",
-      "hashPath": "microsoft.jsinterop.webassembly.10.0.8.nupkg.sha512"
+      "sha512": "sha512-FjPAGQWbCP85FWY2Wl9opHSsY+u9nZb8Ui6eTVHEMY/RJateOhW78jEtC4QOQ/6slkS1MKyIAF6ZHIrUR1fX/w==",
+      "path": "microsoft.jsinterop.webassembly/10.0.10",
+      "hashPath": "microsoft.jsinterop.webassembly.10.0.10.nupkg.sha512"
     },
     "Microsoft.SqlServer.Server/1.0.0": {
       "type": "package",

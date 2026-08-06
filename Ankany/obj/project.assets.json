@@ -80,16 +80,6 @@
           }
         }
       },
-      "Microsoft.AspNetCore.App.Internal.Assets/10.0.8": {
-        "type": "package",
-        "build": {
-          "build/Microsoft.AspNetCore.App.Internal.Assets.props": {},
-          "buildTransitive/Microsoft.AspNetCore.App.Internal.Assets.targets": {}
-        },
-        "buildMultiTargeting": {
-          "buildMultiTargeting/Microsoft.AspNetCore.App.Internal.Assets.targets": {}
-        }
-      },
       "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.10": {
         "type": "package",
         "dependencies": {
@@ -109,10 +99,10 @@
           "Microsoft.AspNetCore.App"
         ]
       },
-      "Microsoft.AspNetCore.Components.WebAssembly/10.0.8": {
+      "Microsoft.AspNetCore.Components.WebAssembly/10.0.10": {
         "type": "package",
         "dependencies": {
-          "Microsoft.JSInterop.WebAssembly": "10.0.8"
+          "Microsoft.JSInterop.WebAssembly": "10.0.10"
         },
         "compile": {
           "lib/net10.0/Microsoft.AspNetCore.Components.WebAssembly.dll": {
@@ -128,10 +118,10 @@
           "build/net10.0/_._": {}
         }
       },
-      "Microsoft.AspNetCore.Components.WebAssembly.Server/10.0.8": {
+      "Microsoft.AspNetCore.Components.WebAssembly.Server/10.0.10": {
         "type": "package",
         "dependencies": {
-          "Microsoft.AspNetCore.Components.WebAssembly": "10.0.8"
+          "Microsoft.AspNetCore.Components.WebAssembly": "10.0.10"
         },
         "compile": {
           "lib/net10.0/Microsoft.AspNetCore.Components.WebAssembly.Server.dll": {
@@ -903,7 +893,7 @@
           }
         }
       },
-      "Microsoft.JSInterop.WebAssembly/10.0.8": {
+      "Microsoft.JSInterop.WebAssembly/10.0.10": {
         "type": "package",
         "compile": {
           "lib/net10.0/Microsoft.JSInterop.WebAssembly.dll": {
@@ -1545,29 +1535,6 @@
         "mailkit.nuspec"
       ]
     },
-    "Microsoft.AspNetCore.App.Internal.Assets/10.0.8": {
-      "sha512": "v6KocthydFtUHBIRI29YsOHKOgsqcQubkNywVOxiYr4GSDSv+XO/AeyMJywlX+1tGUTGdydu/X7V+Tzeq4SsoA==",
-      "type": "package",
-      "path": "microsoft.aspnetcore.app.internal.assets/10.0.8",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "Icon.png",
-        "THIRD-PARTY-NOTICES.TXT",
-        "_framework/blazor.server.js",
-        "_framework/blazor.server.js.map",
-        "_framework/blazor.web.js",
-        "_framework/blazor.web.js.map",
-        "_framework/blazor.webassembly.js",
-        "_framework/blazor.webassembly.js.map",
-        "build/Microsoft.AspNetCore.App.Internal.Assets.props",
-        "build/Microsoft.AspNetCore.App.Internal.Assets.targets",
-        "buildMultiTargeting/Microsoft.AspNetCore.App.Internal.Assets.targets",
-        "buildTransitive/Microsoft.AspNetCore.App.Internal.Assets.targets",
-        "microsoft.aspnetcore.app.internal.assets.10.0.8.nupkg.sha512",
-        "microsoft.aspnetcore.app.internal.assets.nuspec"
-      ]
-    },
     "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.10": {
       "sha512": "VAcqS42zb9WJd9DjPdkVTS5YrQENmNzPNJuRu8VAW7x3TEWUipc4d4hHzVJdFB0h/KLdr4XcXZzRHcUOKVanMQ==",
       "type": "package",
@@ -1584,10 +1551,10 @@
         "microsoft.aspnetcore.authentication.jwtbearer.nuspec"
       ]
     },
-    "Microsoft.AspNetCore.Components.WebAssembly/10.0.8": {
-      "sha512": "/bxlPbfqxqgWOXHab7EUblZUzoqPIF0Wa6pm6CiwVlSWERLSH9dXPgexNINbaNqEt348XM97fCv0c9r7ef2DdQ==",
+    "Microsoft.AspNetCore.Components.WebAssembly/10.0.10": {
+      "sha512": "0Zib7U6HmGw4Noj/+yJz1YuEJwo3XOV0iLezXDLFsrHTaC8L+KUOR/1+1tX7AAeipDG6jP3gPZOwpirk6G3LYQ==",
       "type": "package",
-      "path": "microsoft.aspnetcore.components.webassembly/10.0.8",
+      "path": "microsoft.aspnetcore.components.webassembly/10.0.10",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1598,14 +1565,14 @@
         "build/net10.0/blazor.webassembly.js",
         "lib/net10.0/Microsoft.AspNetCore.Components.WebAssembly.dll",
         "lib/net10.0/Microsoft.AspNetCore.Components.WebAssembly.xml",
-        "microsoft.aspnetcore.components.webassembly.10.0.8.nupkg.sha512",
+        "microsoft.aspnetcore.components.webassembly.10.0.10.nupkg.sha512",
         "microsoft.aspnetcore.components.webassembly.nuspec"
       ]
     },
-    "Microsoft.AspNetCore.Components.WebAssembly.Server/10.0.8": {
-      "sha512": "T450RZXJyy8ACXjHK+MuIyvPlZvQUVnaOKm11UPMNNy2Pp3wnm+jE6O34VVBvKwaeMUKNM32Vrw1dELIsgBKRg==",
+    "Microsoft.AspNetCore.Components.WebAssembly.Server/10.0.10": {
+      "sha512": "4VZTIYe3nJ3im3ILpcpPp9LJbJ43lYeDAJSQQosAogz889by8FRaMCpjo8YFeXLBFDGpNYJSBPNBYLdeq8bn1A==",
       "type": "package",
-      "path": "microsoft.aspnetcore.components.webassembly.server/10.0.8",
+      "path": "microsoft.aspnetcore.components.webassembly.server/10.0.10",
       "hasTools": true,
       "files": [
         ".nupkg.metadata",
@@ -1616,7 +1583,7 @@
         "build/Microsoft.AspNetCore.Components.WebAssembly.Server.targets",
         "lib/net10.0/Microsoft.AspNetCore.Components.WebAssembly.Server.dll",
         "lib/net10.0/Microsoft.AspNetCore.Components.WebAssembly.Server.xml",
-        "microsoft.aspnetcore.components.webassembly.server.10.0.8.nupkg.sha512",
+        "microsoft.aspnetcore.components.webassembly.server.10.0.10.nupkg.sha512",
         "microsoft.aspnetcore.components.webassembly.server.nuspec",
         "tools/BlazorDebugProxy/BrowserDebugHost.dll",
         "tools/BlazorDebugProxy/BrowserDebugHost.runtimeconfig.json",
@@ -3235,10 +3202,10 @@
         "microsoft.identitymodel.tokens.nuspec"
       ]
     },
-    "Microsoft.JSInterop.WebAssembly/10.0.8": {
-      "sha512": "sXmjUtF9Kb7heF2cDuT1X8wdJQnyXXJ5wMVN52AtBKUDOzMCfSNTCWoYb3y9LH+6YBAqci8NQkYnHAV+WHC8VA==",
+    "Microsoft.JSInterop.WebAssembly/10.0.10": {
+      "sha512": "FjPAGQWbCP85FWY2Wl9opHSsY+u9nZb8Ui6eTVHEMY/RJateOhW78jEtC4QOQ/6slkS1MKyIAF6ZHIrUR1fX/w==",
       "type": "package",
-      "path": "microsoft.jsinterop.webassembly/10.0.8",
+      "path": "microsoft.jsinterop.webassembly/10.0.10",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -3246,7 +3213,7 @@
         "THIRD-PARTY-NOTICES.txt",
         "lib/net10.0/Microsoft.JSInterop.WebAssembly.dll",
         "lib/net10.0/Microsoft.JSInterop.WebAssembly.xml",
-        "microsoft.jsinterop.webassembly.10.0.8.nupkg.sha512",
+        "microsoft.jsinterop.webassembly.10.0.10.nupkg.sha512",
         "microsoft.jsinterop.webassembly.nuspec"
       ]
     },
@@ -3852,9 +3819,8 @@
       "Ankany.Client >= 1.0.0",
       "Ankany.Infrastructure >= 1.0.0",
       "Ankany.Shared >= 1.0.0",
-      "Microsoft.AspNetCore.App.Internal.Assets >= 10.0.8",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 10.0.10",
-      "Microsoft.AspNetCore.Components.WebAssembly.Server >= 10.0.8",
+      "Microsoft.AspNetCore.Components.WebAssembly.Server >= 10.0.10",
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore >= 10.0.10",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.10",
       "Microsoft.EntityFrameworkCore.SqlServer >= 10.0.10",
@@ -3919,19 +3885,13 @@
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
-          "Microsoft.AspNetCore.App.Internal.Assets": {
-            "suppressParent": "All",
-            "target": "Package",
-            "version": "[10.0.8, )",
-            "autoReferenced": true
-          },
           "Microsoft.AspNetCore.Authentication.JwtBearer": {
             "target": "Package",
             "version": "[10.0.10, )"
           },
           "Microsoft.AspNetCore.Components.WebAssembly.Server": {
             "target": "Package",
-            "version": "[10.0.8, )"
+            "version": "[10.0.10, )"
           },
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
             "target": "Package",
