@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "Ankany.Client",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-alsxHAc8fQL88aYmvalwYTN4bqp1PEpRqdqXLTL8/DQ=",
+    "hash": "sha256-bXDQaLeDQpCL//rwxku6w4rLsI3sKLloaZSN6/NU8Is=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.rjbmzc4jpg.js"
@@ -60,14 +60,20 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
     "assembly": [
       {
         "virtualPath": "Microsoft.AspNetCore.Authorization.wasm",
-        "name": "Microsoft.AspNetCore.Authorization.s5zxhf8cpw.wasm",
-        "hash": "sha256-wALoPycHyKqIhqjbbqqt/bdtcM7dmqCsbmpxnlPLGa8=",
+        "name": "Microsoft.AspNetCore.Authorization.4w3z20tuqk.wasm",
+        "hash": "sha256-jG9J70J7TtOrMBWM7jjeQAS39juTl4bJpRXGN6fhQlg=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.AspNetCore.Components.wasm",
-        "name": "Microsoft.AspNetCore.Components.xp2g4rd365.wasm",
-        "hash": "sha256-Oy4Gu0k2bZyUTF9ykkkNP2Iie9WpVJwRo+u51sz/GDc=",
+        "name": "Microsoft.AspNetCore.Components.0z8r7oen0q.wasm",
+        "hash": "sha256-LM04i1jy+LgVHqU5bGAbOGfq3sokEYpY33rzzuaadlw=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Microsoft.AspNetCore.Components.Authorization.wasm",
+        "name": "Microsoft.AspNetCore.Components.Authorization.ixlfgfhrag.wasm",
+        "hash": "sha256-Omdw4NwV1hjADd5HTLnYGTjwVLA/MywMze/2UBwedrc=",
         "cache": "force-cache"
       },
       {
@@ -102,8 +108,8 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Microsoft.AspNetCore.Metadata.wasm",
-        "name": "Microsoft.AspNetCore.Metadata.uasewu79ej.wasm",
-        "hash": "sha256-OnEeza99IHebTyHOi+PXeSyeYk69Z7W9SwASEAZzqOE=",
+        "name": "Microsoft.AspNetCore.Metadata.s8loo8n9nc.wasm",
+        "hash": "sha256-dJZQlLCWV8HxVn+VLwiM3zh+2v2/BoHWNtaWvNqMdS8=",
         "cache": "force-cache"
       },
       {
@@ -114,20 +120,20 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Microsoft.Extensions.Configuration.wasm",
-        "name": "Microsoft.Extensions.Configuration.7uco57e6bd.wasm",
-        "hash": "sha256-AagsHENyPm2gyL/wC7AJXcvU+64xdCTr9rsblOGwqZY=",
+        "name": "Microsoft.Extensions.Configuration.qjwtydrbeh.wasm",
+        "hash": "sha256-+o/D7fr2KXPZyZmjiCQLWPHVEh/oiumh8cIcUUlXN4U=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.Configuration.Abstractions.wasm",
-        "name": "Microsoft.Extensions.Configuration.Abstractions.edloqiohty.wasm",
-        "hash": "sha256-MiSc3TnSJlY2uQtAnHGSuO8e7GZFzovKNlY8TevNSmM=",
+        "name": "Microsoft.Extensions.Configuration.Abstractions.iqery9nry2.wasm",
+        "hash": "sha256-Wtkv6KZJ6c4+tzKrdRIJ2f3EhIakYPDfAn2Rj04zHR0=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.Configuration.Binder.wasm",
-        "name": "Microsoft.Extensions.Configuration.Binder.73061z6p52.wasm",
-        "hash": "sha256-DQ0SQbxi5kayVEWU7Iw+3gXmNUW2CbLJb4ROs4QxiAA=",
+        "name": "Microsoft.Extensions.Configuration.Binder.7ebfchnp6m.wasm",
+        "hash": "sha256-bwcA9NPW/7dv3k+Mr4N+gcZdNUYUtuUj3+O8YHwkbMc=",
         "cache": "force-cache"
       },
       {
@@ -144,26 +150,26 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Microsoft.Extensions.DependencyInjection.wasm",
-        "name": "Microsoft.Extensions.DependencyInjection.rl4fxgttc4.wasm",
-        "hash": "sha256-D9ZA0dseUEEKYsV+FhPM11tZtsfk3XkpJPqB20Li9QA=",
+        "name": "Microsoft.Extensions.DependencyInjection.0lh9y2h2sj.wasm",
+        "hash": "sha256-RPtn6pkmjQgSJvC2r9Gf9YPVYplQr2s1x/1CuqngAo0=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.DependencyInjection.Abstractions.wasm",
-        "name": "Microsoft.Extensions.DependencyInjection.Abstractions.93olm778pa.wasm",
-        "hash": "sha256-y9AVPKwAdUiEaNCLbdhMIBrL1gVNVH5gsUMW9LJsEHU=",
+        "name": "Microsoft.Extensions.DependencyInjection.Abstractions.r4njuum1at.wasm",
+        "hash": "sha256-27EFRDR3xbRa0nWlwVoIj7DmFf0h6tMjjYcNWEjPkNM=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.Diagnostics.wasm",
-        "name": "Microsoft.Extensions.Diagnostics.wd1272993d.wasm",
-        "hash": "sha256-hPLof+3YboQdO1vWig3gKMLq2sIhPQxpHa6dD9Gp+fg=",
+        "name": "Microsoft.Extensions.Diagnostics.e4xkfi1ghr.wasm",
+        "hash": "sha256-UhSR/+KrqvW8cRihNiuuZKZub5H7Bi6Uu5hn74ct0ok=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.Diagnostics.Abstractions.wasm",
-        "name": "Microsoft.Extensions.Diagnostics.Abstractions.qmgvqfr4qy.wasm",
-        "hash": "sha256-8gvC6fPQVX4fWYshEBafbXG9iCY4kr74koy+zTKoFos=",
+        "name": "Microsoft.Extensions.Diagnostics.Abstractions.k7gpa90haf.wasm",
+        "hash": "sha256-UGy6L0YpW2Jk6nCcbqyaTZ10KREZolKUCPnZP73JBSc=",
         "cache": "force-cache"
       },
       {
@@ -198,32 +204,32 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Microsoft.Extensions.Logging.wasm",
-        "name": "Microsoft.Extensions.Logging.rv9iltvi9g.wasm",
-        "hash": "sha256-hzvoM9GXh+1sx3jbzhJQ5jf12+1pQRk5x/cNC+D02p8=",
+        "name": "Microsoft.Extensions.Logging.sceabnebwe.wasm",
+        "hash": "sha256-1FHSWAgdUAeGtFFXIYqElWp8gy2mikQNMtTN8+/oo30=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.Logging.Abstractions.wasm",
-        "name": "Microsoft.Extensions.Logging.Abstractions.olh2r6xsyb.wasm",
-        "hash": "sha256-nKij/kc7+cMp6GRlPJbsHmS+aEKyHao3q6T7u7F2/gk=",
+        "name": "Microsoft.Extensions.Logging.Abstractions.ef2lrhidbn.wasm",
+        "hash": "sha256-ij5nuTCdqyB4gAlMGyLXxnmohZYnn3SC233Zqd40tYU=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.Options.wasm",
-        "name": "Microsoft.Extensions.Options.fta0e7qv06.wasm",
-        "hash": "sha256-w+Daw5tVlqImm6ZvRt1D0o9NVJRMcEtE3yV0j9zZjlo=",
+        "name": "Microsoft.Extensions.Options.llivjk1whj.wasm",
+        "hash": "sha256-6ULG5niYM+MHArol/TOSkMbfxTc7D5jKcorcHt/RPo0=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.Options.ConfigurationExtensions.wasm",
-        "name": "Microsoft.Extensions.Options.ConfigurationExtensions.ve1ec60bxm.wasm",
-        "hash": "sha256-Wd0cXBE7ecbMCey7JdBlSj5FztNzp1cxFu169MqIizE=",
+        "name": "Microsoft.Extensions.Options.ConfigurationExtensions.cbvevgdsho.wasm",
+        "hash": "sha256-+No81T5HXezhQaZ4c1145qD3lvRa4r9Q3FWXw6ZfgAg=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.Extensions.Primitives.wasm",
-        "name": "Microsoft.Extensions.Primitives.h1t2pw9jz7.wasm",
-        "hash": "sha256-e3djY0ATA9KRH0Db57vv+otsiaVkGLXf7WoV3Na1hAc=",
+        "name": "Microsoft.Extensions.Primitives.ndur9bx6x9.wasm",
+        "hash": "sha256-ixdbQi4Qj2Bd8xbpEM/764LZNO1roqKfS/hVzZiePNc=",
         "cache": "force-cache"
       },
       {
@@ -1266,46 +1272,46 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Ankany.Application.wasm",
-        "name": "Ankany.Application.yp0eu6mp4d.wasm",
-        "hash": "sha256-2q6NXpZx8JG0hWV7+jCn757A0EAFd5+u90W43bgtc9o=",
+        "name": "Ankany.Application.1ks1iqdhph.wasm",
+        "hash": "sha256-L68ZtpQF20GgWL12GVmOd9BKprjFshd20xtpNw0U+qs=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Shared.wasm",
-        "name": "Ankany.Shared.kgbnbshgy0.wasm",
-        "hash": "sha256-xIRaZtEoilx0UvnuMyCHUjP5UJZ9tlw6jUzCCnbhY0Y=",
+        "name": "Ankany.Shared.iz6veiprtz.wasm",
+        "hash": "sha256-4iRRYLLjlGqv1JDXxBzFH3kuHXgJKlF/rWCKr9WdUe8=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Microsoft.DotNet.HotReload.WebAssembly.Browser.wasm",
-        "name": "Microsoft.DotNet.HotReload.WebAssembly.Browser.s11wtwmvgg.wasm",
-        "hash": "sha256-UKrH1UwXuIdedSqbgCSHLnj6e46Yw1M/+0KUKnM9TaM=",
+        "name": "Microsoft.DotNet.HotReload.WebAssembly.Browser.07z1swgmnq.wasm",
+        "hash": "sha256-bAT9JRHz7PIk8Eazd8VpMkrDVD86dA+Vbvx/YjisrzA=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Client.wasm",
-        "name": "Ankany.Client.23bakkto5c.wasm",
-        "hash": "sha256-YnUjrIcYA2LuNwH2tKWOv9Ee1kQ+548LtE6CNpvU7vo=",
+        "name": "Ankany.Client.bt19cns52p.wasm",
+        "hash": "sha256-b7mh8hizoA9rQZGdZ9U7CQZm8CY/PcKqqcWUQYljsgo=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "Ankany.Application.pdb",
-        "name": "Ankany.Application.3l2wuqqvb8.pdb",
-        "hash": "sha256-6URHKt5Tcj2R2sgnJcLtfHtcRU2/Cr8RqjOzEw65hOE=",
+        "name": "Ankany.Application.nbrws9hyx1.pdb",
+        "hash": "sha256-rb0RMON8SIC/TzfyLBXWQSKPh3abJ8LGs/bZ4MzDmfI=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Shared.pdb",
-        "name": "Ankany.Shared.bytijuigqs.pdb",
-        "hash": "sha256-I7OAvAV6G0t6wAjqrX2pvbegyURSKmtLhK+ze7wERqo=",
+        "name": "Ankany.Shared.ijyp7v4qgm.pdb",
+        "hash": "sha256-4oEZ3BAbqtzGc1IQf8+sKoAYNCaUX9Ud6FiR1uH/MVc=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Client.pdb",
-        "name": "Ankany.Client.ep3f5y7q1q.pdb",
-        "hash": "sha256-gp2J3xhTTiBfwM9aSZJ/k3EzAh9uhKEHxSGEWZsJAt4=",
+        "name": "Ankany.Client.d5gnaefa6g.pdb",
+        "hash": "sha256-f5wjPRQ/TnqXlRe/8cCsgn+e8hKViJWnBp5Ql6CbDKo=",
         "cache": "force-cache"
       }
     ],

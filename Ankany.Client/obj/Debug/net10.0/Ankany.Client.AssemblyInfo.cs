@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ankany.Client")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c7e46619ed9f3b31d59b798b8a6bc4b5d0391ae")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d3a75c197f6a24fce5d94744cdbc7391633fcc2c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ankany.Client")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ankany.Client")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

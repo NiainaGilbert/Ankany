@@ -1,7 +1,12 @@
 @page "/login"
 @using Ankany.Application.Services.Interfaces
+@using Ankany.Client.Providers
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.JSInterop
 @inject IIdentityService IdentityService
 @inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
+@inject AuthenticationStateProvider AuthStateProvider
 @layout EmptyLayout
 
 <PageTitle>Fidirana - Ankany</PageTitle>
@@ -55,10 +60,17 @@
 
         if (result.Succeeded)
         {
-            // For now, since we're using InteractiveServer without setting a cookie, 
-            // we will just redirect. Note: To persist login state across requests, 
-            // we should ideally use a standard form post to set an auth cookie.
-            Nav.NavigateTo("/dashboard", forceLoad: true);
+            if (JSRuntime is IJSInProcessRuntime jsInProcessRuntime)
+            {
+                jsInProcessRuntime.InvokeVoid("localStorage.setItem", "authToken", result.Token);
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("localStorage.setItem", "authToken", result.Token);
+            }
+
+            ((CustomAuthStateProvider)AuthStateProvider).MarkUserAsAuthenticated(result.Token!);
+            Nav.NavigateTo("/dashboard", forceLoad: false);
         }
         else
         {
