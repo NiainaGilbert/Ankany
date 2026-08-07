@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "Ankany.Client",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-bXDQaLeDQpCL//rwxku6w4rLsI3sKLloaZSN6/NU8Is=",
+    "hash": "sha256-F+yGgTw6QN5Sgf52zmNi2GNr/23SoKzLN66Orc+w094=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.rjbmzc4jpg.js"
@@ -1272,14 +1272,14 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Ankany.Application.wasm",
-        "name": "Ankany.Application.1ks1iqdhph.wasm",
-        "hash": "sha256-L68ZtpQF20GgWL12GVmOd9BKprjFshd20xtpNw0U+qs=",
+        "name": "Ankany.Application.i7wnsjvoah.wasm",
+        "hash": "sha256-MkWAdknY1YvJhiZ2bAmuXRtE/OfaiSlpaxsZ133+TJo=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Shared.wasm",
-        "name": "Ankany.Shared.iz6veiprtz.wasm",
-        "hash": "sha256-4iRRYLLjlGqv1JDXxBzFH3kuHXgJKlF/rWCKr9WdUe8=",
+        "name": "Ankany.Shared.b4h1mly90w.wasm",
+        "hash": "sha256-67aUaOfzLldeR7kwNV3OZCJr2bBZ+NYHe/0a1psb4+g=",
         "cache": "force-cache"
       },
       {
@@ -1290,28 +1290,28 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Ankany.Client.wasm",
-        "name": "Ankany.Client.bt19cns52p.wasm",
-        "hash": "sha256-b7mh8hizoA9rQZGdZ9U7CQZm8CY/PcKqqcWUQYljsgo=",
+        "name": "Ankany.Client.9f4f5047fz.wasm",
+        "hash": "sha256-JenFFik90AVgl8aQTj0E4dn9jh5FrwFEl6QHFpaAlFY=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "Ankany.Application.pdb",
-        "name": "Ankany.Application.nbrws9hyx1.pdb",
-        "hash": "sha256-rb0RMON8SIC/TzfyLBXWQSKPh3abJ8LGs/bZ4MzDmfI=",
+        "name": "Ankany.Application.nl1bz2wd9e.pdb",
+        "hash": "sha256-JZglzgiJtMiz6CNVzwvFCH3invpiGT/lP2/NCBth4/Q=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Shared.pdb",
-        "name": "Ankany.Shared.ijyp7v4qgm.pdb",
-        "hash": "sha256-4oEZ3BAbqtzGc1IQf8+sKoAYNCaUX9Ud6FiR1uH/MVc=",
+        "name": "Ankany.Shared.hzahb20h72.pdb",
+        "hash": "sha256-IzuzCtscI77/iOnf4vYSZapeln2KMqiz04DRV/LJRn8=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Ankany.Client.pdb",
-        "name": "Ankany.Client.d5gnaefa6g.pdb",
-        "hash": "sha256-f5wjPRQ/TnqXlRe/8cCsgn+e8hKViJWnBp5Ql6CbDKo=",
+        "name": "Ankany.Client.bzb2ztoc6h.pdb",
+        "hash": "sha256-2T9KLDdaWBC07m0WM7haqSgbno9qLteL2yBfbe6enUw=",
         "cache": "force-cache"
       }
     ],

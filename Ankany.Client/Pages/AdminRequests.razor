@@ -1,6 +1,8 @@
 @page "/admin-requests"
 @using Ankany.Application.Services.Interfaces
 @using Ankany.Shared.Models.Dtos.Reservations
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Logistique")]
 @inject IReservationService ReservationService
 @inject ICurrentUserService CurrentUserService
 @inject NavigationManager NavigationManager

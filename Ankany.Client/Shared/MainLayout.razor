@@ -10,9 +10,18 @@
         <p class="text-xs font-bold text-stone-500 uppercase tracking-widest leading-none">Université de Madagascar</p>
         
         <div class="mt-4" id="role-badge-container">
-          <div class="bg-primary-container text-black font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            PORTAL
-          </div>
+          <AuthorizeView>
+            <Authorized>
+              <div class="bg-primary-container text-black font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                @(context.User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "PORTAL")
+              </div>
+            </Authorized>
+            <NotAuthorized>
+              <div class="bg-primary-container text-black font-sans font-black text-xs px-3 py-1.5 border-2 border-black text-center uppercase tracking-wider sticker-rotate-left shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                PORTAL
+              </div>
+            </NotAuthorized>
+          </AuthorizeView>
         </div>
       </div>
 
@@ -34,18 +43,20 @@
           <i data-lucide="clipboard-list" class="w-4 h-4"></i>
           <span>Fangatahako</span>
         </NavLink>
-        <NavLink href="admin-requests" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
-          <i data-lucide="shield-check" class="w-4 h-4"></i>
-          <span>Fangatahana Rehetra</span>
-        </NavLink>
-        <NavLink href="room-management" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
-          <i data-lucide="settings" class="w-4 h-4"></i>
-          <span>Fitantanana Efitra</span>
-        </NavLink>
-        <NavLink href="stats" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-          <span>Antontan'isa</span>
-        </NavLink>
+        <AuthorizeView Roles="Logistique">
+          <NavLink href="admin-requests" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Fangatahana Rehetra</span>
+          </NavLink>
+          <NavLink href="room-management" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span>Fitantanana Efitra</span>
+          </NavLink>
+          <NavLink href="stats" class="w-full flex items-center gap-3 p-3 font-sans font-black text-sm uppercase text-left transition-all text-black border-4 border-transparent hover:border-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-rotate-1" ActiveClass="bg-primary-container border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1 translate-x-1">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span>Antontan'isa</span>
+          </NavLink>
+        </AuthorizeView>
       </nav>
     </div>
 
@@ -57,7 +68,14 @@
         </div>
         <div class="overflow-hidden">
           <p class="font-sans font-black text-xs text-stone-500 uppercase tracking-wider leading-none">Miarahaba,</p>
-          <p class="font-sans font-black text-sm text-black truncate mt-1">User</p>
+          <AuthorizeView>
+            <Authorized>
+              <p class="font-sans font-black text-sm text-black truncate mt-1">@context.User.Identity?.Name</p>
+            </Authorized>
+            <NotAuthorized>
+              <p class="font-sans font-black text-sm text-black truncate mt-1">User</p>
+            </NotAuthorized>
+          </AuthorizeView>
         </div>
       </div>
       <button @onclick="Logout" class="w-full flex items-center justify-center gap-2 p-2 border-2 border-black font-sans font-black text-xs uppercase bg-[#ffd6d6] hover:bg-red-200 transition-all">

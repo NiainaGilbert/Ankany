@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ankany")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d3a75c197f6a24fce5d94744cdbc7391633fcc2c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+acf77f45f7ec298f52e90336ca69efc650f6cbd6")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ankany")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ankany")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

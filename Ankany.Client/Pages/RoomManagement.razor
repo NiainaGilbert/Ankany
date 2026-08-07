@@ -2,6 +2,8 @@
 @using Ankany.Application.Services.Interfaces
 @using Ankany.Shared.Models.Dtos.Salles
 @using Ankany.Shared.Models.Dtos.Equipements
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Logistique")]
 @inject ISalleService SalleService
 @inject NavigationManager NavigationManager
 
